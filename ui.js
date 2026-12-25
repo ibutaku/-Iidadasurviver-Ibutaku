@@ -169,7 +169,7 @@ function drawLevelUP() {
 function drawHPBar() {
   noStroke();
   fill(0, 0, 0, 150);
-  rect(0, 0, W, 60);
+  rect(0, 0, W, 82);
   let hpWidth = map(player.hp, 0, player.maxHp, 0, W / 2.9);
   let expWidth = map(player.EXP, 0, player.nextExp, 0, W / 2.9);
   stroke(0);
@@ -187,7 +187,10 @@ function drawHPBar() {
   text("Lv." + player.level, (W / 11) * 5, 15);
   text("Score: " + score, (W / 11) * 5, 40);
   text("Enemy:" + enemies.length, (W / 4) * 3, 15);
-  text("Speed: x" + gameSpeed + " (F)", (W / 4) * 3, 40); 
+  text("Speed: x" + gameSpeed + " (F)", (W / 4) * 3, 40);
+
+  fill("#ffff80");
+  text("DPS(2s): " + formatJPNumber(currentDPS), 8, 67);
 }
 
 function drawCoinshop() {
@@ -685,4 +688,12 @@ function drawCharashop() {
   fill("#333333");
   textSize((W / 580) * 11.5);
   text(eq.desc, boxX + W * 0.03, boxY + boxH * 0.72);
+}
+
+function formatJPNumber(num) {
+  if (num >= 1e16) return (num / 1e16).toFixed(2) + "京";
+  if (num >= 1e12) return (num / 1e12).toFixed(2) + "兆";
+  if (num >= 1e8) return (num / 1e8).toFixed(2) + "億";
+  if (num >= 1e4) return (num / 1e4).toFixed(1) + "万";
+  return num.toLocaleString();
 }
