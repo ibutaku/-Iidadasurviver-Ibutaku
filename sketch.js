@@ -179,7 +179,7 @@ function updateGame() {
     score += cfg.timeBonusScore;
   }
   if (timers.game % 120 == 0) {
-    currentDPS = (totalDamage - lastDamage2s)/120;
+    currentDPS = (totalDamage - lastDamage2s)/2;
     lastDamage2s = totalDamage; 
   }
   let berserkInterval = cfg.berserkInterval;
