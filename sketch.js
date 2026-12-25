@@ -176,7 +176,8 @@ function updateGame() {
   if (timers.game % 6000 == 0) {
     score += cfg.timeBonusScore;
   }
-  // ④ バーサーク設定（ハード高レベル段階強化もそのまま維持）
+  let berserkInterval = cfg.berserkInterval;
+  let berserkHpScale = cfg.berserkHpScale;
   if (gameMode === "hard") {
     if (player.level >= 40) {
       berserkInterval = 160;
