@@ -197,6 +197,7 @@ class Bullet {
     this.damage = damage;
     this.penetrate = penetrate;
     this.dead = false;
+    this.hitEnemies = new Set();
   }
   update() {
     this.x += this.vx * this.speed;
@@ -224,21 +225,25 @@ class Bullet {
   }
   collideEnemy() {
     for (let enemy of getNearbyEnemies(this.x, this.y)) {
+      if (enemy.Isdie || this.hitEnemies.has(enemy)) continue;
+
       let dx = enemy.x - this.x;
       let dy = enemy.y - this.y;
       let d = dx * dx + dy * dy;
-      if (d <= 400 && !enemy.Isdie) {
-        this.dead = true;
+      if (d <= 400) {
+        this.hitEnemies.add(enemy);
         enemy.hp -= this.damage;
-        totalDamage+=this.damage
+        totalDamage += this.damage;
         if (enemy.hp <= 0) {
           enemy.Isdie = true;
-          if (this.penetrate > 0) {
-            this.penetrate -= 1;
-            this.dead = false;
-          }
         }
-        break;
+
+        if (this.penetrate > 0) {
+          this.penetrate -= 1;
+        } else {
+          this.dead = true;
+          break;
+        }
       }
     }
   }
