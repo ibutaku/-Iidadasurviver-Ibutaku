@@ -30,7 +30,9 @@ let poisonGases = [];
 let lasers = [];
 let decorations = [];
 let generated = new Set();
-let totalDamage=0
+let totalDamage = 0;
+let currentDPS = 0; // 直近2秒間のDPS
+let lastDamage2s = 0; 
 function setup() {
   W = Math.min(windowWidth, windowHeight);
   let cnv = createCanvas(W, W);
@@ -175,6 +177,10 @@ function updateGame() {
   }
   if (timers.game % 6000 == 0) {
     score += cfg.timeBonusScore;
+  }
+  if (timers.game % 120 == 0) {
+    currentDPS = (totalDamage - lastDamage2s)/120;
+    lastDamage2s = totalDamage; 
   }
   let berserkInterval = cfg.berserkInterval;
   let berserkHpScale = cfg.berserkHpScale;
