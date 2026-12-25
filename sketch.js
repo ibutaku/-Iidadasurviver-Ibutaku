@@ -818,7 +818,9 @@ function resetPlayer() {
   expOrbs = [];
   poisonGases = [];
   lasers = [];
-  totalDamage=0
+  totalDamage = 0;
+  currentDPS = 0;
+  lastDamage2s = 0; 
 }
 
 function updateGrid() {
