@@ -638,11 +638,17 @@ function keyPressed() {
         }
         case "gacha": {
           if (index === 0) {
-            rollGacha("normal");
+            rollGacha("normal", 1);
           } else if (index === 1) {
-            rollGacha("rare");
+            rollGacha("rare", 1);
           } else if (index === 2) {
-            rollGacha("special");
+            rollGacha("special", 1);
+          } else if (index === 3) {
+            rollGacha("normal", 10);
+          } else if (index === 4) {
+            rollGacha("rare", 10);
+          } else if (index === 5) {
+            rollGacha("special", 10);
           }
           break;
         }
@@ -860,71 +866,76 @@ function getEnemiesInRadius(x, y, radius) {
   return nearby;
 }
 
-function rollGacha(type) {
-  let targetRarity = "N";
-  let r = random();
+function rollGacha(type, count = 1) {
+  let singleCost = type === "normal" ? 25000 : type === "rare" ? 2000 : 100;
+  let totalCost = singleCost * count;
 
   if (type === "normal") {
-    if (coin < 25000) return;
-    coin -= 25000;
+    if (coin < totalCost) return;
+    coin -= totalCost;
     localStorage.setItem("coin", coin);
-    targetRarity = r < 0.1 ? "R" : "N"; // R: 10%, N: 90%
   } else if (type === "rare") {
-    if (jewel < 2000) return;
-    jewel -= 2000;
+    if (jewel < totalCost) return;
+    jewel -= totalCost;
     localStorage.setItem("jewel", jewel);
-    targetRarity = r < 0.1 ? "SR" : "R"; // SR: 10%, R: 90%
   } else if (type === "special") {
-    if (crystal < 100) return;
-    crystal -= 100;
+    if (crystal < totalCost) return;
+    crystal -= totalCost;
     localStorage.setItem("crystal", crystal);
-    targetRarity = r < 0.1 ? "SSR" : "SR"; // SSR: 10%, SR: 90%
   }
 
-  // 該当レアリティのキャラを自動抽出（将来100体になっても自動対応）
-  let pool = characterTemplates.filter((c) => c.rarity === targetRarity);
-  if (pool.length === 0) return;
-  let picked = random(pool);
+  let results = [];
+  for (let i = 0; i < count; i++) {
+    let r = random();
+    let targetRarity =
+      type === "normal"
+        ? r < 0.1 ? "R" : "N"
+        : type === "rare"
+        ? r < 0.1 ? "SR" : "R"
+        : r < 0.1 ? "SSR" : "SR";
 
-  let statusText = "";
-  let bonusText = "";
+    let pool = characterTemplates.filter((c) => c.rarity === targetRarity);
+    if (pool.length === 0) continue;
+    let picked = random(pool);
 
-  if (!picked.unlocked) {
-    // 初獲得（解放）
-    picked.unlocked = true;
-    picked.totsu = 0;
-    statusText = "NEW! キャラクター解放！";
-  } else if (picked.totsu < picked.maxTotsu) {
-    // 凸アップ
-    picked.totsu++;
-    statusText = `限界突破！ (${picked.totsu} / ${picked.maxTotsu} 凸)`;
-  } else {
-    // 完凸被り救済（上位通貨へ変換）
-    statusText = "完凸済みのため通貨に変換！";
-    if (type === "normal") {
-      let gain = picked.rarity === "R" ? 500 : 150;
-      jewel += gain;
-      localStorage.setItem("jewel", jewel);
-      bonusText = `Jewel +${gain}`;
-    } else if (type === "rare") {
-      let gain = picked.rarity === "SR" ? 20 : 5;
-      crystal += gain;
-      localStorage.setItem("crystal", crystal);
-      bonusText = `Crystal +${gain}`;
-    } else if (type === "special") {
-      let gain = picked.rarity === "SSR" ? 50 : 20;
-      crystal += gain;
-      localStorage.setItem("crystal", crystal);
-      bonusText = `Crystal +${gain}`;
+    let statusText = "";
+    let bonusText = "";
+
+    if (!picked.unlocked) {
+      picked.unlocked = true;
+      picked.totsu = 0;
+      statusText = "NEW! 解放！";
+    } else if (picked.totsu < picked.maxTotsu) {
+      picked.totsu++;
+      statusText = `限界突破 (${picked.totsu}/${picked.maxTotsu}凸)`;
+    } else {
+      statusText = "完凸済み変換";
+      if (type === "normal") {
+        let gain = picked.rarity === "R" ? 500 : 150;
+        jewel += gain;
+        bonusText = `Jewel +${gain}`;
+      } else if (type === "rare") {
+        let gain = picked.rarity === "SR" ? 20 : 5;
+        crystal += gain;
+        bonusText = `Crystal +${gain}`;
+      } else if (type === "special") {
+        let gain = picked.rarity === "SSR" ? 50 : 20;
+        crystal += gain;
+        bonusText = `Crystal +${gain}`;
+      }
     }
+
+    results.push({
+      chara: picked,
+      statusText: statusText,
+      bonusText: bonusText,
+    });
   }
 
+  localStorage.setItem("jewel", jewel);
+  localStorage.setItem("crystal", crystal);
   saveCharacterData();
-  gachaResult = {
-    chara: picked,
-    statusText: statusText,
-    bonusText: bonusText,
-  };
+  gachaResult = results;
 }
 
 function getFilteredCharacters() {
