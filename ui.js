@@ -418,35 +418,41 @@ function drawGachashop() {
   textAlign(LEFT, CENTER);
   text(crystal, (W / 3) * 2 + W / 14, (W / 120) * 29);
 
-  // 3種類のガチャカード
+  // 3種類のガチャカード（単発 1〜3 / 10連 4〜6）
   let gachas = [
     {
       title: "ノーマルガチャ",
-      cost: "25,000 Coin",
+      singleCost: "1回: 25,000 Coin",
+      tenCost: "10連: 250,000 Coin",
       rates: "N: 90% / R: 10%",
-      canBuy: coin >= 25000,
+      canSingle: coin >= 25000,
+      canTen: coin >= 250000,
       accent: "#e6b800",
     },
     {
       title: "レアガチャ",
-      cost: "2,000 Jewel",
+      singleCost: "1回: 2,000 Jewel",
+      tenCost: "10連: 20,000 Jewel",
       rates: "R: 90% / SR: 10%",
-      canBuy: jewel >= 2000,
+      canSingle: jewel >= 2000,
+      canTen: jewel >= 20000,
       accent: "#bf30df",
     },
     {
       title: "スペシャルガチャ",
-      cost: "100 Crystal",
+      singleCost: "1回: 100 Crystal",
+      tenCost: "10連: 1,000 Crystal",
       rates: "SR: 90% / SSR: 10%",
-      canBuy: crystal >= 100,
+      canSingle: crystal >= 100,
+      canTen: crystal >= 1000,
       accent: "#00bfff",
     },
   ];
 
   textAlign(CENTER, CENTER);
   let cardW = W * 0.28;
-  let cardH = W * 0.25;
-  let cardY = W * 0.32;
+  let cardH = W * 0.26;
+  let cardY = W * 0.315;
 
   for (let i = 0; i < gachas.length; i++) {
     let g = gachas[i];
@@ -454,32 +460,33 @@ function drawGachashop() {
 
     strokeWeight(3);
     stroke(g.accent);
-    fill(g.canBuy ? 255 : 210);
+    fill(g.canSingle ? 255 : 210);
     rect(cardX, cardY, cardW, cardH, W / 25);
 
     noStroke();
     fill(0);
     textSize((W / 580) * 15);
-    text(g.title, cardX + cardW / 2, cardY + cardH * 0.2);
+    text(g.title, cardX + cardW / 2, cardY + cardH * 0.16);
 
-    textSize((W / 580) * 13);
-    fill("#333333");
-    text(g.cost, cardX + cardW / 2, cardY + cardH * 0.45);
+    textSize((W / 580) * 10.5);
+    fill("#555555");
+    text(g.rates, cardX + cardW / 2, cardY + cardH * 0.33);
 
+    // 単発ガイド（1〜3キー）
     textSize((W / 580) * 11);
-    fill("#666666");
-    text(g.rates, cardX + cardW / 2, cardY + cardH * 0.65);
+    fill(g.canSingle ? "#d90000" : "#888888");
+    text(`[${i + 1}] ${g.singleCost}`, cardX + cardW / 2, cardY + cardH * 0.56);
 
-    textSize((W / 580) * 14);
-    fill(g.canBuy ? "#d90000" : "#888888");
-    text(i + 1 + " Key to Pull", cardX + cardW / 2, cardY + cardH * 0.85);
+    // 10連ガイド（4〜6キー）
+    fill(g.canTen ? "#0055cc" : "#888888");
+    text(`[${i + 4}] ${g.tenCost}`, cardX + cardW / 2, cardY + cardH * 0.78);
   }
 
-  // 下半分：ガチャ結果表示エリア
+  // 下半分：ガチャ結果表示エリア（単発・10連両対応）
   let resX = W * 0.04;
-  let resY = W * 0.6;
+  let resY = W * 0.595;
   let resW = W * 0.92;
-  let resH = W * 0.25;
+  let resH = W * 0.265;
 
   strokeWeight(2);
   stroke(0);
@@ -487,13 +494,15 @@ function drawGachashop() {
   rect(resX, resY, resW, resH, W / 30);
 
   noStroke();
-  if (!gachaResult) {
+  if (!gachaResult || gachaResult.length === 0) {
     fill(100);
-    textSize((W / 580) * 16);
-    text("1 〜 3 キーでガチャを引こう！", W / 2, resY + resH / 2);
-  } else {
-    let c = gachaResult.chara;
-    // キャラの見た目プレビュー
+    textSize((W / 580) * 15);
+    text("1〜3キーで単発 / 4〜6キーで10連ガチャ！", W / 2, resY + resH / 2);
+  } else if (gachaResult.length === 1) {
+    // ▼ 単発時の大きく見やすい表示
+    let item = gachaResult[0];
+    let c = item.chara;
+
     stroke(0);
     strokeWeight(2);
     fill(c.color);
@@ -503,21 +512,48 @@ function drawGachashop() {
     textAlign(LEFT, CENTER);
     let textLeft = resX + resW * 0.3;
 
-    // レアリティ＆キャラ名
     fill(0);
     textSize((W / 580) * 20);
     text(`[${c.rarity}] ${c.name}`, textLeft, resY + resH * 0.28);
 
-    // 結果ステータス（NEW / 凸 / 通貨変換）
     fill("#d9005b");
     textSize((W / 580) * 15);
-    text(gachaResult.statusText, textLeft, resY + resH * 0.55);
+    text(item.statusText, textLeft, resY + resH * 0.55);
 
-    // 説明文または変換ボーナス
     fill("#333333");
     textSize((W / 580) * 13);
-    let subText = gachaResult.bonusText ? gachaResult.bonusText : c.desc;
+    let subText = item.bonusText ? item.bonusText : c.desc;
     text(subText, textLeft, resY + resH * 0.8);
+  } else {
+    // ▼ 10連時の2列×5行コンパクト一覧表示
+    let colW = resW / 2;
+    let rowH = (resH - W * 0.02) / 5;
+
+    for (let i = 0; i < gachaResult.length; i++) {
+      let item = gachaResult[i];
+      let c = item.chara;
+      let col = floor(i / 5);
+      let row = i % 5;
+
+      let itemX = resX + col * colW + W * 0.025;
+      let itemY = resY + W * 0.01 + row * rowH + rowH / 2;
+
+      // キャラ色ドット
+      stroke(0);
+      strokeWeight(1);
+      fill(c.color);
+      circle(itemX + W * 0.01, itemY, W * 0.022);
+
+      // キャラ名＋結果テキスト
+      noStroke();
+      textAlign(LEFT, CENTER);
+      textSize((W / 580) * 11);
+
+      // SSRは赤紫、それ以外は黒で強調
+      fill(c.rarity === "SSR" ? "#d9005b" : 0);
+      let resultLabel = item.bonusText ? item.bonusText : item.statusText;
+      text(`[${c.rarity}] ${c.name} (${resultLabel})`, itemX + W * 0.03, itemY);
+    }
   }
 }
 
