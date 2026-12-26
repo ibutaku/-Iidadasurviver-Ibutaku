@@ -890,28 +890,28 @@ const characterTemplates = [
     color: "#fff080",
     desc: "全武器初期解放＆全能力大幅上昇の超越者",
     base: {
-      unlockGas: true,         // 毒ガス初期解放
-      unlockLaser: true,       // レーザー初期解放
-      powerScale: 1.7,         // 攻撃力 +50%
-      atkSpeedScale: 1.8,      // 攻撃速度 +30%
-      hpScale: 1.5,            // 最大HP +50%
-      speedScale: 1.2,         // 移動速度 +20%
-      expScale: 1.7,           // 獲得経験値 +30%
-      coinScale: 1.4,          // 獲得コイン +30%
-      oreChanceScale: 1.3,     // 鉱石ドロップ率 +30%
-      collectScale: 1.5,       // 収集範囲 +50%
-      bulletSpeedScale: 1.4,   // 弾速 +30%
-      bulletDamageScale: 2.0,  // 弾ダメージ +30%
-      addBullet: 5,            // 初期弾数 +2
-      addPenetrate: 3,         // 初期貫通 +2
-      addRegen: 3,             // 初期自動回復 +3
-      gasScale: 1.5,           // 毒ガス威力 +30%
-      laserScale: 1.5,         // レーザー威力 +30%
-      gasRadiusScale: 1.2,     // 毒ガス範囲倍率
-      gasDurationScale: 1.2,   // 毒ガス持続時間倍率
-      gasIntervalScale: 1.2,   // 毒ガス発生速度倍率（大きいほど高頻度）
-      laserWidthScale: 1.2,    // レーザー太さ倍率
-      laserIntervalScale: 1.2, // レーザー発射速度倍率（大きいほど高頻度）
+      unlockGas: true,
+      unlockLaser: true,
+      powerScale: 2.1,           // 1.7 → 2.1（基礎攻撃を少し底上げ）
+      atkSpeedScale: 2.0,        // 1.8 → 2.0
+      hpScale: 1.7,              // 1.5 → 1.7
+      speedScale: 1.25,          // 1.2 → 1.25
+      expScale: 1.8,             // 1.7 → 1.8
+      coinScale: 1.5,            // 1.4 → 1.5
+      oreChanceScale: 1.4,       // 1.3 → 1.4
+      collectScale: 1.6,         // 1.5 → 1.6
+      bulletSpeedScale: 1.5,     // 1.4 → 1.5
+      bulletDamageScale: 2.2,    // 2.0 → 2.2
+      addBullet: 6,              // 5 → 6
+      addPenetrate: 4,           // 3 → 4
+      addRegen: 5,               // 3 → 5
+      gasScale: 2.2,             // 1.5 → 2.2
+      gasRadiusScale: 1.35,      // 1.2 → 1.35
+      gasDurationScale: 1.3,     // 1.2 → 1.3
+      gasIntervalScale: 1.4,     // 1.2 → 1.4
+      laserScale: 2.2,           // 1.5 → 2.2
+      laserWidthScale: 1.35,     // 1.2 → 1.35
+      laserIntervalScale: 1.4,   // 1.2 → 1.4
     },
     perTotsu: {
       bulletDamageScale: 0.2,
