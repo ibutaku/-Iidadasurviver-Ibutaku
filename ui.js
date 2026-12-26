@@ -172,6 +172,7 @@ function drawHPBar() {
   let hpWidth = map(player.hp, 0, player.maxHp, 0, W / 2.9);
   let expWidth = map(player.EXP, 0, player.nextExp, 0, W / 2.9);
   stroke(0);
+  strokeWeight(1);
   noFill();
   rect(5, 30, W / 2.9, 20);
   rect(5, 5, W / 2.9, 20);
