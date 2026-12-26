@@ -79,8 +79,8 @@ const modeConfigs = {
     labelColor: "#c02020",
     bgColor: "#a00403",
     statScale: 1.4,
-    nextExpScale: 25,
-    enemyHpScale: 1800,
+    nextExpScale: 35,
+    enemyHpScale: 2500,
     enemyExpScale: 1.3,
     enemySpeedScale: 1.9,
     scoreScale: 40.0,
@@ -98,6 +98,12 @@ const modeConfigs = {
     berserkInterval: 60,
     berserkHpScale: 1.08,
     berserkAddInc: 1.4,
+    milestones: [
+      { level: 10, hpMult: 5, expMult: 1.4 },
+      { level: 20, hpMult: 25, expMult: 1.9 },
+      { level: 30, hpMult: 50, expMult: 2.2 },
+      { level: 40, hpMult: 200, expMult: 4.0 },
+    ],
   },
 };
 const enemyTypes = {
