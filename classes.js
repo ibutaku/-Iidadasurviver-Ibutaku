@@ -110,6 +110,7 @@ class Enemy {
             );
             revived.isRevived = true;
             enemies.push(revived);
+            if (enemies.length < cfg.maxEnemies) break;
           }
         }
       }
