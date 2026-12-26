@@ -37,6 +37,7 @@ let totalDamage = 0;
 let currentDPS = 0; // 直近2秒間のDPS
 let lastDamage2s = 0; 
 function setup() {
+  pixelDensity(1);
   W = Math.min(windowWidth, windowHeight);
   let cnv = createCanvas(W, W);
   cnv.drop((file) => {
@@ -281,24 +282,31 @@ function setLevelUp() {
 }
 
 function drawGame() {
-  strokeWeight(1);
-  stroke(0);
   push();
   let moveX = player.drawX - player.x;
   let moveY = player.drawY - player.y;
   translate(moveX, moveY);
   drawDecoration();
+  // ▼ 1. 枠線なしで軽いグループ（装飾・毒ガス・経験値オーブ・弾）
+  noStroke();
+  fill("#af00afcf");
   for (let poisonGas of poisonGases) {
     poisonGas.display();
   }
-  for (let enemy of enemies) {
-    enemy.display();
-  }
+  fill("#00ffff");
   for (let expOrb of expOrbs) {
     expOrb.display();
   }
+  fill("#ffff40"); // ★ ノーマル敵(白)と被らない明るい黄色
   for (let bullet of bullets) {
     bullet.display();
+  }
+
+  // ▼ 2. 枠線ありで視認性を保つグループ（敵・アイテム・プレイヤー）
+  strokeWeight(1);
+  stroke(0);
+  for (let enemy of enemies) {
+    enemy.display();
   }
   for (let item of items) {
     stroke(0);
