@@ -73,73 +73,72 @@ function drawHome() {
 }
 
 function drawGameOver() {
-  let avgDPS = floor((totalDamage / max(1, timers.game)) * 60);
-
-  fill(0, 0, 0, 180);
   noStroke();
-  rect(0, 0, W, W);
-
-  fill("#ff0000");
+  fill(0, 0, 0, 170);
+  rect(0, 0, W, H);
+  fill(255, 0, 0);
   textAlign(CENTER, CENTER);
-  textSize((W / 580) * 48);
+  textSize(W * 0.08);
   text("GAME OVER", W / 2, W * 0.25);
 
-  fill("#ffffff");
-  textSize((W / 580) * 20);
-  text("Level : " + player.level, W / 2, W * 0.39);
-  text("Score : " + score.toLocaleString(), W / 2, W * 0.45);
+  fill(255);
+  textSize(W * 0.036);
+  text("Level : " + player.level, W / 2, W * 0.37);
+  text("Score : " + score.toLocaleString(), W / 2, W * 0.43);
 
-  fill("#ffff80");
-  textSize((W / 580) * 18);
+  fill("#ffd700");
   text(
-    "Total Damage : " + floor(totalDamage).toLocaleString(),
+    "獲得: +" + runCoin.toLocaleString() + " Coin  /  +" + runJewel.toLocaleString() + " Jewel  /  +" + runCrystal.toLocaleString() + " Crystal",
     W / 2,
-    W * 0.54
+    W * 0.49
   );
-  text("DPS : " + avgDPS.toLocaleString(), W / 2, W * 0.60);
 
-  fill("#ffffff");
-  textSize((W / 580) * 20);
-  text("Press R to Restart", W / 2, W * 0.73);
-  text("Press H to Go Home", W / 2, W * 0.80);
+  fill("#ffaa50");
+  textSize(W * 0.034);
+  text("Total Damage : " + floor(totalDamage).toLocaleString(), W / 2, W * 0.56);
+  let avgDPS = timers.game > 0 ? floor((totalDamage / timers.game) * 60) : 0;
+  text("DPS : " + avgDPS.toLocaleString(), W / 2, W * 0.62);
+
+  fill(255);
+  textSize(W * 0.035);
+  text("Press R to Restart", W / 2, W * 0.72);
+  text("Press H to Go Home", W / 2, W * 0.78);
 }
 
 function drawGameClear() {
-  let avgDPS = floor((totalDamage / max(1, timers.game)) * 60);
-
-  fill(0, 0, 0, 180);
   noStroke();
-  rect(0, 0, W, W);
+  fill(0, 0, 0, 170);
+  rect(0, 0, W, H);
 
-  fill("#ffff00");
+  fill("#ffd700");
   textAlign(CENTER, CENTER);
-  textSize((W / 580) * 46);
-  text("STAGE CLEAR!", W / 2, W * 0.21);
+  textSize(W * 0.08);
+  text("STAGE CLEAR!", W / 2, W * 0.25);
 
-  fill("#ffffff");
-  textSize((W / 580) * 19);
-  text("Mode : NORMAL (Lv.45)", W / 2, W * 0.33);
-  text("Score : " + score.toLocaleString(), W / 2, W * 0.39);
+  fill(255);
+  textSize(W * 0.036);
+  text("Mode : " + currentMode.toUpperCase() + " (Lv." + player.level + ")", W / 2, W * 0.37);
+  text("Score : " + score.toLocaleString(), W / 2, W * 0.43);
 
-  fill("#ffff80");
-  textSize((W / 580) * 18);
+  fill("#ffaa50");
+  textSize(W * 0.034);
+  text("Total Damage : " + floor(totalDamage).toLocaleString(), W / 2, W * 0.50);
+  let avgDPS = timers.game > 0 ? floor((totalDamage / timers.game) * 60) : 0;
+  text("DPS : " + avgDPS.toLocaleString(), W / 2, W * 0.56);
+
+  fill("#55ffff");
+  textSize(W * 0.035);
   text(
-    "Total Damage : " + floor(totalDamage).toLocaleString(),
+    "獲得: +" + runCoin.toLocaleString() + " Coin  /  +" + runJewel.toLocaleString() + " Jewel  /  +" + runCrystal.toLocaleString() + " Crystal",
     W / 2,
-    W * 0.48
+    W * 0.64
   );
-  text("DPS : " + avgDPS.toLocaleString(), W / 2, W * 0.54);
 
-  fill("#00ffff");
-  textSize((W / 580) * 18);
-  text("Clear Bonus : +5000 Coin / +50 Jewel", W / 2, W * 0.64);
-
-  fill("#ffffff");
-  textSize((W / 580) * 20);
-  text("Press R to Restart", W / 2, W * 0.75);
-  text("Press H to Go Home", W / 2, W * 0.82);
+  fill(255);
+  textSize(W * 0.035);
+  text("Press R to Restart", W / 2, W * 0.74);
+  text("Press H to Go Home", W / 2, W * 0.80);
 }
-
 
 function drawLevelUP() {
   background(0, 0, 0, 160);
