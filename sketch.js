@@ -653,18 +653,16 @@ function keyPressed() {
           break;
         }
         case "gacha": {
-          if (index === 0) {
-            rollGacha("normal", 1);
-          } else if (index === 1) {
-            rollGacha("rare", 1);
-          } else if (index === 2) {
-            rollGacha("special", 1);
-          } else if (index === 3) {
-            rollGacha("normal", 10);
-          } else if (index === 4) {
-            rollGacha("rare", 10);
-          } else if (index === 5) {
-            rollGacha("special", 10);
+          let types = ["normal", "rare", "special"];
+          if (index >= 0 && index <= 2) {
+            let t = types[index];
+            if (keyIsDown(SHIFT) && isGachaCompleted(t)) {
+              rollGachaMax(t);
+            } else {
+              rollGacha(t, 1);
+            }
+          } else if (index >= 3 && index <= 5) {
+            rollGacha(types[index - 3], 10);
           }
           break;
         }
@@ -957,6 +955,76 @@ function rollGacha(type, count = 1) {
   localStorage.setItem("crystal", crystal);
   saveCharacterData();
   gachaResult = results;
+}
+// 指定したガチャから排出される全キャラが解放＆完凸済みか判定
+function isGachaCompleted(type) {
+  let targetRarities =
+    type === "normal"
+      ? ["N", "R"]
+      : type === "rare"
+      ? ["R", "SR"]
+      : ["SR", "SSR"];
+
+  let pool = characterTemplates.filter((c) =>
+    targetRarities.includes(c.rarity)
+  );
+  return pool.length > 0 && pool.every((c) => c.unlocked && c.totsu >= c.maxTotsu);
+}
+
+// 排出キャラ全員が完凸済みのとき専用：買える限り一括変換
+function rollGachaMax(type) {
+  if (!isGachaCompleted(type)) return;
+
+  let singleCost = type === "normal" ? 25000 : type === "rare" ? 2000 : 100;
+  let maxCount =
+    type === "normal"
+      ? floor(coin / singleCost)
+      : type === "rare"
+      ? floor(jewel / singleCost)
+      : floor(crystal / singleCost);
+
+  if (maxCount <= 0) return;
+
+  let totalCost = singleCost * maxCount;
+  if (type === "normal") coin -= totalCost;
+  else if (type === "rare") jewel -= totalCost;
+  else crystal -= totalCost;
+
+  let totalGainJewel = 0;
+  let totalGainCrystal = 0;
+
+  for (let i = 0; i < maxCount; i++) {
+    let r = random();
+    let targetRarity =
+      type === "normal"
+        ? r < 0.1 ? "R" : "N"
+        : type === "rare"
+        ? r < 0.1 ? "SR" : "R"
+        : r < 0.1 ? "SSR" : "SR";
+
+    if (type === "normal") {
+      totalGainJewel += targetRarity === "R" ? 500 : 150;
+    } else if (type === "rare") {
+      totalGainCrystal += targetRarity === "SR" ? 5 : 1;
+    } else if (type === "special") {
+      totalGainCrystal += targetRarity === "SSR" ? 80 : 25;
+    }
+  }
+
+  jewel += totalGainJewel;
+  crystal += totalGainCrystal;
+
+  localStorage.setItem("coin", coin);
+  localStorage.setItem("jewel", jewel);
+  localStorage.setItem("crystal", crystal);
+
+  // 一括変換用の専用結果オブジェクトをセット
+  gachaResult = {
+    isBulk: true,
+    count: maxCount,
+    gainJewel: totalGainJewel,
+    gainCrystal: totalGainCrystal,
+  };
 }
 
 function getFilteredCharacters() {
