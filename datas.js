@@ -202,7 +202,7 @@ const spawnTable = [
       { type: "fast", weight: 24 },
       { type: "tank", weight: 24 },
       { type: "rare", weight: 1.2 },
-      { type: "split", weight: 14 },
+      { type: "split", weight: 1 },
     ],
   },
   {
