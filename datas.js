@@ -1137,9 +1137,15 @@ const characterTemplates = [
     perTotsu: {
       hpScale: 0.4,
       addRegen: 2,
-      powerScale: 0.2,
+      bulletDamageScale: 0.15,
+      powerScale: 0.16,
       gasScale: 0.2,
       speedScale: -0.01,
+      laserScale: 0.25,         // レーザー威力倍率
+      collectScale: 0.3,
+      expScale: 0.4,           // 獲得経験値倍率
+      coinScale: 0.8,          // 獲得コイン倍率
+      oreChanceScale: 0.3, 
     },
   },
 ];
