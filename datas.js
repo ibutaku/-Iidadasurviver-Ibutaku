@@ -1045,23 +1045,24 @@ const characterTemplates = [
     totsu: 0,
     maxTotsu: 10,
     color: "#ff6600",
-    desc: "圧倒的な最大HPと超再生力を誇る不滅の霊鳥。倒れない限り何度でも蘇る",
+    desc: "圧倒的な最大HPと超再生力を誇る不滅の霊鳥。",
     base: {
       hpScale: 4.0,
-      addRegen: 60,
+      phoenixPassive: true,
+      addRegen: 80,
       speedScale: 1.3,
       powerScale: 1.4,
       atkSpeedScale: 1.4,
       unlockGas: true,
-      gasScale: 2.0,
-      gasIntervalScale: 1.5,
+      gasScale: 2.2,
+      gasIntervalScale: 1.6,
       collectScale: 1.5,
     },
     perTotsu: {
-      hpScale: 0.7,
-      addRegen: 12,
+      hpScale: 1.0,
+      addRegen: 15,
       powerScale: 0.12,
-      gasScale: 0.25,
+      gasScale: 0.3,
       speedScale: 0.03,
     },
   },
@@ -1102,6 +1103,7 @@ let selectedCharIndex = 0;
       laserScale: 1.0,         // レーザー威力倍率
       laserWidthScale: 1.0,    // レーザー太さ倍率
       laserIntervalScale: 1.0, // レーザー発射速度倍率（大きいほど高頻度）
+      phoenixPassive: true,    // 不死鳥の固有能力
     },
     // ▼ 1凸ごとの増加量（未記入ならすべて 0）
     perTotsu: {
