@@ -75,7 +75,7 @@ function drawHome() {
 function drawGameOver() {
   noStroke();
   fill(0, 0, 0, 170);
-  rect(0, 0, W, H);
+  rect(0, 0, W, W);
   fill(255, 0, 0);
   textAlign(CENTER, CENTER);
   textSize(W * 0.08);
@@ -108,7 +108,7 @@ function drawGameOver() {
 function drawGameClear() {
   noStroke();
   fill(0, 0, 0, 170);
-  rect(0, 0, W, H);
+  rect(0, 0, W, W);
 
   fill("#ffd700");
   textAlign(CENTER, CENTER);
