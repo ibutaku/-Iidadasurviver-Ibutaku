@@ -496,9 +496,9 @@ function addBullet() {
     if (d < (W * W) / 2.25) {
       let baseAngle = atan2(vy, vx);
       let spread =
-        player.bulletQuantity >= 55
+        player.bulletQuantity >= 30
           ? TWO_PI / player.bulletQuantity
-          : radians(360 / 27.5);
+          : radians(12);
       for (let i = 0; i < player.bulletQuantity; i++) {
         let offset = (i - (player.bulletQuantity - 1) / 2) * spread;
         let angle = baseAngle + offset;
