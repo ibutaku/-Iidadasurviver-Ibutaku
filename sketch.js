@@ -936,11 +936,11 @@ function rollGacha(type, count = 1) {
         jewel += gain;
         bonusText = `Jewel +${gain}`;
       } else if (type === "rare") {
-        let gain = picked.rarity === "SR" ? 20 : 5;
+        let gain = picked.rarity === "SR" ? 5 : 1;
         crystal += gain;
         bonusText = `Crystal +${gain}`;
       } else if (type === "special") {
-        let gain = picked.rarity === "SSR" ? 50 : 20;
+        let gain = picked.rarity === "SSR" ? 80 : 25;
         crystal += gain;
         bonusText = `Crystal +${gain}`;
       }
