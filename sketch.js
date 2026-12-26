@@ -72,13 +72,12 @@ function draw() {
   if (gameState === "gameClear") {
     drawGameClear();
   }
-  if(gamestate === "phoenix"){
-    drawPhoenixRevive();
+  if(gameState === "phoenix"){
     if(timers.phoenix>=45){
       for(let enemy of enemies){
         enemy.hp=0
       }
-      gamestate="playing"
+      gameState="playing"
       player.hp=player.maxHp*0.3
       return;
     }
@@ -231,6 +230,7 @@ function updateGame() {
   }
   if (player.hp <= 0 && gameState !== "gameOver") {
     if(player.phoenixPassive&&!player.phoenixRevived){
+      player.phoenixRevived=true;
       gameState = "phoenix"
       player.hp = 1;
       player.invincibilityTime = 120;
@@ -348,9 +348,14 @@ function drawGame() {
     laser.display();
   }
   drawPlayer();
+  if(gameState==="phoenix"){
+    drawPhoenixRevive();
+  }
   pop();
   drawHPBar();
+  
 }
+
 function addEnemy() {
   let cfg = modeConfigs[gameMode];
   if (enemies.length >= cfg.maxEnemies) {
