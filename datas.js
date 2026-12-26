@@ -1106,7 +1106,42 @@ const characterTemplates = [
       speedScale: 0.03,
     },
   },
-
+{
+    id: "zaibatsu",
+    name: "財閥",
+    rarity: "SSR",
+    unlocked: false,
+    totsu: 0,
+    maxTotsu: 9,
+    color: "#ff6600",
+    desc: "国内の富のほとんどを占める財閥。会社なので移動は遅い。",
+    base: {
+      hpScale: 2.0,
+      addRegen: 15,
+      speedScale: 0.3,
+      powerScale: 1.6,
+      atkSpeedScale: 0.8,
+      bulletDamageScale: 2.0,  // 弾ダメージ倍率
+      addBullet: 10,            // 初期弾数（固定値加算：+1 など）
+      addPenetrate: 4,         // 初期貫通数（固定値加算：+1 など）
+      unlockGas: true,
+      gasScale: 2.1,
+      gasIntervalScale: 1.2,
+      unlockLaser: true,      // trueならショップ未解放でもレーザー使用可能
+      laserScale: 1.9,         // レーザー威力倍率
+      collectScale: 2.5,
+      expScale: 1.3,           // 獲得経験値倍率
+      coinScale: 6.4,          // 獲得コイン倍率
+      oreChanceScale: 2.4,     // 鉱石ドロップ確率倍率
+    },
+    perTotsu: {
+      hpScale: 0.4,
+      addRegen: 2,
+      powerScale: 0.2,
+      gasScale: 0.2,
+      speedScale: -0.01,
+    },
+  },
 ];
 let selectedCharIndex = 0;
 /*
