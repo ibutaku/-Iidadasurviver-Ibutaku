@@ -925,7 +925,7 @@ const characterTemplates = [
     // ==========================================
   // ▼ 規格外SSRキャラ 4体
   // ==========================================
-  {
+    {
     id: "bulletLord",
     name: "弾幕の魔王",
     rarity: "SSR",
@@ -935,19 +935,19 @@ const characterTemplates = [
     color: "#ff3070",
     desc: "圧倒的弾数で画面を埋め尽くす弾幕の支配者。移動は少し遅い",
     base: {
-      powerScale: 1.5,
-      atkSpeedScale: 2.2,
-      bulletDamageScale: 1.6,
+      powerScale: 2.0,
+      atkSpeedScale: 2.5,
+      bulletDamageScale: 2.1,
       bulletSpeedScale: 1.3,
-      addBullet: 12,
-      addPenetrate: 2,
+      addBullet: 24,
+      addPenetrate: 4,
       speedScale: 0.85,
       hpScale: 1.3,
     },
     perTotsu: {
-      powerScale: 0.14,
-      bulletDamageScale: 0.14,
-      addBullet: 2,
+      powerScale: 0.16,
+      bulletDamageScale: 0.18,
+      addBullet: 3,
       addPenetrate: 1,
       hpScale: 0.1,
     },
@@ -1007,7 +1007,7 @@ const characterTemplates = [
       addRegen: 2,
     },
   },
-  {
+    {
     id: "lightningBlade",
     name: "光速の剣聖",
     rarity: "SSR",
@@ -1015,22 +1015,22 @@ const characterTemplates = [
     totsu: 0,
     maxTotsu: 8,
     color: "#40e0ff",
-    desc: "神速の機動力と手数で敵陣を切り裂く超高速アタッカー",
+    desc: "神速の機動力と超高速連撃で敵陣を切り裂くスピードアタッカー",
     base: {
       speedScale: 2.3,
-      powerScale: 1.8,
-      atkSpeedScale: 2.5,
-      bulletSpeedScale: 2.0,
-      bulletDamageScale: 1.7,
+      powerScale: 2.4,
+      atkSpeedScale: 4.5,
+      bulletSpeedScale: 2.2,
+      bulletDamageScale: 2.2,
       collectScale: 3.0,
-      addBullet: 4,
-      addPenetrate: 4,
-      hpScale: 1.1,
+      addBullet: 6,
+      addPenetrate: 6,
+      hpScale: 1.2,
     },
     perTotsu: {
       speedScale: 0.12,
-      powerScale: 0.18,
-      bulletDamageScale: 0.18,
+      powerScale: 0.22,
+      bulletDamageScale: 0.22,
       collectScale: 0.25,
       addBullet: 1,
       addPenetrate: 1,
@@ -1047,7 +1047,7 @@ const characterTemplates = [
     desc: "圧倒的な最大HPと超再生力を誇る不滅の霊鳥。倒れない限り何度でも蘇る",
     base: {
       hpScale: 4.0,
-      addRegen: 40,
+      addRegen: 60,
       speedScale: 1.3,
       powerScale: 1.4,
       atkSpeedScale: 1.4,
@@ -1057,8 +1057,8 @@ const characterTemplates = [
       collectScale: 1.5,
     },
     perTotsu: {
-      hpScale: 0.6,
-      addRegen: 11,
+      hpScale: 0.7,
+      addRegen: 12,
       powerScale: 0.12,
       gasScale: 0.25,
       speedScale: 0.03,
