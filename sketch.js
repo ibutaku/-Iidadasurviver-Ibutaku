@@ -34,8 +34,9 @@ let lasers = [];
 let decorations = [];
 let generated = new Set();
 let totalDamage = 0;
-let currentDPS = 0; // 直近2秒間のDPS
-let lastDamage2s = 0; 
+let currentDPS = 0;
+let lastDamage1s = 0; 
+let specialPityCount = 0; // ★追加：スペシャルガチャのSSR連続未排出回数
 function setup() {
   pixelDensity(1);
   W = Math.min(windowWidth, windowHeight);
@@ -194,8 +195,8 @@ function updateGame() {
     score += cfg.timeBonusScore;
   }
   if (timers.game % 120 == 0) {
-    currentDPS = (totalDamage - lastDamage2s)/2;
-    lastDamage2s = totalDamage; 
+    currentDPS = totalDamage - lastDamage1s;
+    lastDamage1s = totalDamage; 
   }
   let berserkInterval = cfg.berserkInterval;
   let berserkHpScale = cfg.berserkHpScale;
@@ -866,7 +867,7 @@ function resetPlayer() {
   lasers = [];
   totalDamage = 0;
   currentDPS = 0;
-  lastDamage2s = 0; 
+  lastDamage1s = 0; 
   runCoin = 0;
   runJewel = 0;
   runCrystal = 0;
@@ -941,15 +942,27 @@ function rollGacha(type, count = 1) {
     localStorage.setItem("crystal", crystal);
   }
 
-  let results = [];
+    let results = [];
   for (let i = 0; i < count; i++) {
     let r = random();
+    // ★ スペシャルガチャのSSR確率計算（10回連続外れ以降、1回ごとに+5%）
+    let ssrRate = 0.1 + max(0, specialPityCount - 9) * 0.05;
     let targetRarity =
       type === "normal"
         ? r < 0.1 ? "R" : "N"
         : type === "rare"
         ? r < 0.1 ? "SR" : "R"
-        : r < 0.1 ? "SSR" : "SR";
+        : r < ssrRate ? "SSR" : "SR";
+
+    // ★ カウントの更新と保存
+    if (type === "special") {
+      if (targetRarity === "SSR") {
+        specialPityCount = 0;
+      } else {
+        specialPityCount++;
+      }
+      localStorage.setItem("specialPityCount", specialPityCount);
+    }
 
     let pool = characterTemplates.filter((c) => c.rarity === targetRarity);
     if (pool.length === 0) continue;
