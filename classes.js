@@ -41,11 +41,14 @@ class Enemy {
     fill(this.colour);
     circle(this.x, this.y, this.size);
     if (this.maxHp > this.hp) {
-      let wid = max(0, map(this.hp, 0, this.maxHp, 0, 30));
-      noFill();
-      rect(this.x - 15, this.y - 25, 30, 5);
-      fill("#00ff00");
-      rect(this.x - 15, this.y - 25, wid, 5);
+      let wid = max(0, (this.hp / this.maxHp) * 30);
+      strokeWeight(4);
+      stroke("#555555");
+      line(this.x - 15, this.y - 22, this.x + 15, this.y - 22);
+      stroke("#00ff00");
+      line(this.x - 15, this.y - 22, this.x - 15 + wid, this.y - 22);
+      stroke(0);
+      strokeWeight(1);
     }
   }
   update() {
@@ -217,7 +220,6 @@ class Bullet {
     this.collideEnemy();
   }
   display() {
-    fill("#ffffff");
     circle(this.x, this.y, 10);
   }
   isGoOffScreen() {
@@ -299,7 +301,6 @@ class ExpOrb {
     ) {
       return;
     }
-    fill("#00ffff");
     circle(this.x, this.y, 10);
   }
 }
@@ -352,7 +353,6 @@ class PoisonGas {
       return;
     }
     if (!this.dead) {
-      fill("#af00afb0");
       circle(this.x, this.y, this.radius * 2);
     }
   }
