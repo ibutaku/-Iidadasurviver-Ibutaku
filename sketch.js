@@ -146,7 +146,7 @@ function updateGame() {
           }
         } else if (item.type == "ore") {
           jewel += cfg.oreJewel;
-          runJewel += cfg.orejewel
+          runJewel += cfg.oreJewel
           localStorage.setItem("jewel", jewel);
         }
         item.dead = true;
@@ -214,7 +214,7 @@ function updateGame() {
     gameState = "gameOver";
     let gainCoin = floor((score / 100) * player.coinScale);
     coin += gainCoin;
-    runCoin += faincoin;
+    runCoin += gaincoin;
     localStorage.setItem("coin", coin);
   }
 }
@@ -250,11 +250,11 @@ function setLevelUp() {
   if (gameMode === "extra") {
     if (player.level >= 10 && player.level % 5 === 0) {
       crystal += 5;
-      runcrystal += 5;
+      runCrystal += 5;
       localStorage.setItem("crystal", crystal);
     } else if (player.level >= 20) {
       crystal += 1;
-      runcrystal += 1;
+      runCrystal += 1;
       localStorage.setItem("crystal", crystal);
     }
   }
