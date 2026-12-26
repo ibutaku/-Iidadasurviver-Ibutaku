@@ -421,8 +421,9 @@ function drawGachashop() {
   text(crystal, (W / 3) * 2 + W / 14, (W / 120) * 29);
 
   // 3種類のガチャカード（単発 1〜3 / 10連 4〜6）
-  let gachas = [
+    let gachas = [
     {
+      type: "normal",
       title: "ノーマルガチャ",
       singleCost: "1回: 25,000 Coin",
       tenCost: "10連: 250,000 Coin",
@@ -432,6 +433,7 @@ function drawGachashop() {
       accent: "#e6b800",
     },
     {
+      type: "rare",
       title: "レアガチャ",
       singleCost: "1回: 2,000 Jewel",
       tenCost: "10連: 20,000 Jewel",
@@ -441,6 +443,7 @@ function drawGachashop() {
       accent: "#bf30df",
     },
     {
+      type: "special",
       title: "スペシャルガチャ",
       singleCost: "1回: 100 Crystal",
       tenCost: "10連: 1,000 Crystal",
@@ -459,7 +462,8 @@ function drawGachashop() {
   for (let i = 0; i < gachas.length; i++) {
     let g = gachas[i];
     let cardX = W * 0.04 + (cardW + W * 0.04) * i;
-
+    let completed = isGachaCompleted(g.type);
+    
     strokeWeight(3);
     stroke(g.accent);
     fill(g.canSingle ? 255 : 210);
@@ -473,15 +477,21 @@ function drawGachashop() {
     textSize((W / 580) * 10.5);
     fill("#555555");
     text(g.rates, cardX + cardW / 2, cardY + cardH * 0.33);
-
     // 単発ガイド（1〜3キー）
     textSize((W / 580) * 11);
     fill(g.canSingle ? "#d90000" : "#888888");
-    text(`[${i + 1}] ${g.singleCost}`, cardX + cardW / 2, cardY + cardH * 0.56);
+    text(`[${i + 1}] ${g.singleCost}`, cardX + cardW / 2, cardY + cardH * 0.52);
 
     // 10連ガイド（4〜6キー）
     fill(g.canTen ? "#0055cc" : "#888888");
-    text(`[${i + 4}] ${g.tenCost}`, cardX + cardW / 2, cardY + cardH * 0.78);
+    text(`[${i + 4}] ${g.tenCost}`, cardX + cardW / 2, cardY + cardH * 0.70);
+
+    // ★ 全員完凸済みの場合のみ一括変換ガイドを表示
+    if (completed) {
+      textSize((W / 580) * 10);
+      fill(g.canSingle ? "#008833" : "#888888");
+      text(`[Shift+${i + 1}] 買える限り一括変換`, cardX + cardW / 2, cardY + cardH * 0.88);
+    }
   }
 
   // 下半分：ガチャ結果表示エリア（単発・10連両対応）
@@ -494,12 +504,23 @@ function drawGachashop() {
   stroke(0);
   fill(255, 255, 255, 230);
   rect(resX, resY, resW, resH, W / 30);
-
   noStroke();
-  if (!gachaResult || gachaResult.length === 0) {
+  if (!gachaResult || (!gachaResult.isBulk && gachaResult.length === 0)) {
     fill(100);
     textSize((W / 580) * 15);
     text("1〜3キーで単発 / 4〜6キーで10連ガチャ！", W / 2, resY + resH / 2);
+  } else if (gachaResult.isBulk) {
+    // ▼ 全員完凸済みの一括変換結果表示
+    textAlign(CENTER, CENTER);
+    fill("#008833");
+    textSize((W / 580) * 18);
+    text(`★ 全員完凸ボーナス：${gachaResult.count.toLocaleString()}回 一括変換！`, W / 2, resY + resH * 0.35);
+    fill("#d9005b");
+    textSize((W / 580) * 20);
+    let rewardText = [];
+    if (gachaResult.gainJewel > 0) rewardText.push(`Jewel +${gachaResult.gainJewel.toLocaleString()}`);
+    if (gachaResult.gainCrystal > 0) rewardText.push(`Crystal +${gachaResult.gainCrystal.toLocaleString()}`);
+    text(`獲得: ${rewardText.join("  /  ")}`, W / 2, resY + resH * 0.68);
   } else if (gachaResult.length === 1) {
     // ▼ 単発時の大きく見やすい表示
     let item = gachaResult[0];
