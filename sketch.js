@@ -214,7 +214,7 @@ function updateGame() {
     gameState = "gameOver";
     let gainCoin = floor((score / 100) * player.coinScale);
     coin += gainCoin;
-    runCoin += gaincoin;
+    runCoin += gainCoin;
     localStorage.setItem("coin", coin);
   }
 }
@@ -831,6 +831,9 @@ function resetPlayer() {
   totalDamage = 0;
   currentDPS = 0;
   lastDamage2s = 0; 
+  runCoin = 0;
+  runJewel = 0;
+  runCrystal = 0;
 }
 
 function updateGrid() {
