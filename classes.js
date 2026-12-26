@@ -73,8 +73,8 @@ class Enemy {
 
       // ★ EXTRAモード限定：10秒（600フレーム）ごとに1.02倍 ＋ Lv.45以降はレベルごとに1.22倍
       if (gameMode === "extra") {
-        let timeSteps = floor(timers.game / 600);
-        damage *= pow(1.02, timeSteps);
+        let timeSteps = floor(timers.game / 300);
+        damage *= pow(1.08, timeSteps);
 
         if (player.level >= 45) {
           damage *= pow(1.22, player.level - 44);
