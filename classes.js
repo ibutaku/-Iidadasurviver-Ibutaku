@@ -63,14 +63,24 @@ class Enemy {
     dy = player.y - this.y;
     dSq = dx * dx + dy * dy;
     let hitDist = 15 + this.size / 2;
-    if (dSq <= hitDist ** 2 && player.invincibilityTime == 0) {
+      if (dSq <= hitDist ** 2 && player.invincibilityTime == 0) {
       let dmgStep = gameMode === "extra" ? 2 : 6;
       let dmgInc = gameMode === "extra" ? 10 : 5;
       let damage =
         player.level >= cfg.rushLevel
           ? 15 + floor((player.level - cfg.rushLevel) / dmgStep) * dmgInc
           : 10;
-      player.hp -= damage;
+
+      // ★ EXTRAモード限定：10秒（600フレーム）ごとに1.02倍 ＋ Lv.45以降はレベルごとに1.22倍
+      if (gameMode === "extra") {
+        let timeSteps = floor(timers.game / 600);
+        damage *= pow(1.02, timeSteps);
+
+        if (player.level >= 45) {
+          damage *= pow(1.22, player.level - 44);
+        }
+      }
+      player.hp -= floor(damage);
       player.invincibilityTime = 45;
     }
     if (dSq > (W * 0.8) ** 2) {
