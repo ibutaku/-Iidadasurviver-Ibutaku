@@ -86,12 +86,12 @@ class Enemy {
           : dmgBase;
 
       // ★ EXTRAモード限定：10秒（600フレーム）ごとに1.02倍 ＋ Lv.45以降はレベルごとに1.22倍
-      if (gameMode === "extra") {
+      if (gameMode === "extra"|| gameMode === "hell") {
         let timeSteps = floor(timers.game / 300);
-        damage *= pow(1.08, timeSteps);
+        damage *= pow(gameMode === "hell" ? 1.18 : 1.08, timeSteps)
 
         if (player.level >= 45) {
-          damage *= pow(1.22, player.level - 44);
+          damage *= pow(1.25, player.level - 44);
         }
       }
       player.hp -= floor(damage);
