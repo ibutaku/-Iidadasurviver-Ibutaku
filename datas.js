@@ -901,23 +901,24 @@ const characterTemplates = [
     color: "#e01010",
     desc: "攻撃力・移動速度が高い代わりに、耐久力を捨てた。",
     base: {
-      powerScale: 2.7,         // 攻撃力 +50%
-      atkSpeedScale: 2.1,      // 攻撃速度 +30%
-      hpScale: 0.01,            // 最大HP +50%
-      speedScale: 1.5,         // 移動速度 +20%
-      bulletSpeedScale: 1.4,   // 弾速 +30%
-      bulletDamageScale: 3.0,  // 弾ダメージ +30%
-      addBullet: 3,            // 初期弾数 +2
-      addPenetrate: 5,         // 初期貫通 +2
-      gasScale: 2.0,           // 毒ガス威力 +30%
-      laserScale: 2.0,         // レーザー威力 +30%
+      powerScale: 3.0,
+      atkSpeedScale: 2.1,
+      hpScale: 0.01,
+      speedScale: 1.5,
+      bulletSpeedScale: 1.4,
+      bulletDamageScale: 3.2,
+      addBullet: 3,
+      addPenetrate: 5,
+      gasScale: 2.0,
+      laserScale: 2.0,
     },
     perTotsu: {
-      powerScale: 0.3,        // 1凸ごとに全火力 +15%
+      powerScale: 0.4,        // 1凸ごとに全火力 +15%
       atkSpeedScale: 0.3,
-      speedScale: 0.05,
-      gasScale: 0.25,
-      laserScale: 0.25,
+      speedScale: 0.03,
+      bulletDamageScale: 0.35,
+      gasScale: 0.3,
+      laserScale: 0.3,
       addBullet: 1,
       addPenetrate: 1,         
     },
