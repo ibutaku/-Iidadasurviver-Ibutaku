@@ -1,7 +1,7 @@
 let W = 100;
 const CELL_SIZE = 60;
 let grid = new Map();
-let gameModes = ["normal", "hard", "extra"];
+let gameModes = ["normal", "hard", "extra","hell"];
 let gameModeIndex = 0;
 let gameMode = "normal";
 let gameSpeed = 1;
@@ -282,6 +282,16 @@ function setLevelUp() {
     } else if (player.level >= 20) {
       crystal += 1;
       runCrystal += 1;
+      localStorage.setItem("crystal", crystal);
+    }
+  }else if(gameMode ==="hell"){
+    if (player.level >= 3 && player.level % 3 === 0) {
+      crystal += 12;
+      runCrystal += 12;
+      localStorage.setItem("crystal", crystal);
+    } else if (player.level >= 7) {
+      crystal += 6;
+      runCrystal += 6;
       localStorage.setItem("crystal", crystal);
     }
   }
