@@ -261,6 +261,18 @@ function setLevelUp() {
       enemy.EXP *= 1.5;
     }
   }
+    if (cfg.milestones) {
+    let m = cfg.milestones.find((item) => item.level === player.level);
+    if (m) {
+      enemyScale.hp *= m.hpMult;
+      enemyScale.EXP *= m.expMult;
+      for (let enemy of enemies) {
+        enemy.hp *= m.hpMult;
+        enemy.maxHp *= m.hpMult;
+        enemy.EXP *= m.expMult;
+      }
+    }
+  }
   if (gameMode === "normal" && player.level >= 45) {
     gameState = "gameClear";
     let baseCoin = floor((score / 100) * player.coinScale);
