@@ -88,17 +88,17 @@ class Enemy {
       // ギャンブラー固有パッシブ判定（復活個体は無限増殖防止のため対象外）
       if (player.gamblerPassive && !this.isRevived) {
         if (random() < 0.75) {
-          // 75% 大当たり：スコア3倍＆ジュエル（鉱石）出現率3倍
-          scoreMult = 3;
-          oreMult = 3;
+          // 75% 大当たり：スコア5倍＆ジュエル（鉱石）出現率4.5倍
+          scoreMult = 5;
+          oreMult = 4.5;
         } else {
-          // 25% ハズレ：HP2倍の強化個体が2体に分裂して復活
+          // 25% ハズレ：HP4倍の強化個体が2体に分裂して復活
           for (let k = 0; k < 2; k++) {
             let angle = random(TWO_PI);
             let revived = new Enemy(
               this.x + cos(angle) * 20,
               this.y + sin(angle) * 20,
-              this.maxHp * 2,
+              this.maxHp * 4,
               this.speed,
               this.EXP,
               this.name,
