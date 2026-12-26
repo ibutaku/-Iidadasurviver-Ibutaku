@@ -622,7 +622,7 @@ const characterTemplates = [
     totsu: 0,
     maxTotsu: 6,
     color: "#ffaa00",
-    desc: "撃破時75%でジュエル率5倍＆スコア4.5倍！/n 25%でHP4倍の敵が2体復活する",
+    desc: "撃破時75%でジュエル率5倍＆スコア4.5倍！25%でHP4倍の敵が2体復活する",
     base: {
       gamblerPassive: true,
       speedScale: 1.15,
@@ -632,6 +632,7 @@ const characterTemplates = [
       powerScale: 0.12,
       atkSpeedScale: 0.1,
       collectScale: 0.2,
+      oreChanceScale:0.01
     },
   },
   {
