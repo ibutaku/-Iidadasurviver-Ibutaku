@@ -890,6 +890,7 @@ const characterTemplates = [
     color: "#fff080",
     desc: "全武器初期解放＆全能力大幅上昇の超越者",
     base: {
+      godPassive: true,
       unlockGas: true,
       unlockLaser: true,
       powerScale: 2.1,           // 1.7 → 2.1（基礎攻撃を少し底上げ）
