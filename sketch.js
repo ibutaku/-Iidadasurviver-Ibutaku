@@ -16,7 +16,7 @@ let runCrystal = 0; // ★追加：今回の獲得クリスタル
 let score = 0;
 let enemyScale = { hp: 1, EXP: 1 };
 let LevelUps = [];
-let timers = { bullet: 0, addEnemies: 200, game: 0, poisonGas: 0, laser: 0 };
+let timers = { bullet: 0, addEnemies: 200, game: 0, poisonGas: 0, laser: 0 ,phoenix: 0};
 let gameState = "home";
 let shopState = 0;
 let shopStates = ["coin", "jewel", "gas", "laser", "gacha", "chara"];
@@ -57,7 +57,6 @@ function draw() {
   } else {
     drawGame();
   }
-
   if (gameState === "playing") {
     for (let i = 0; i < gameSpeed; i++) {
       updateGame();
@@ -72,6 +71,18 @@ function draw() {
   }
   if (gameState === "gameClear") {
     drawGameClear();
+  }
+  if(gamestate === "phoenix"){
+    drawPhoenixRevive();
+    if(timers.phoenix>=45){
+      for(let enemy of enemies){
+        enemy.hp=0
+      }
+      gamestate="playing"
+      player.hp=player.maxHp*0.3
+      return;
+    }
+    timers.phoenix++;
   }
 }
 
@@ -219,11 +230,18 @@ function updateGame() {
     }
   }
   if (player.hp <= 0 && gameState !== "gameOver") {
-    gameState = "gameOver";
-    let gainCoin = floor((score / 100) * player.coinScale);
-    coin += gainCoin;
-    runCoin += gainCoin;
-    localStorage.setItem("coin", coin);
+    if(player.phoenixPassive&&!player.phoenixRevived){
+      gameState = "phoenix"
+      player.hp = 1;
+      player.invincibilityTime = 120;
+      timers.phoenix = 0;
+    }else{
+      gameState = "gameOver";
+      let gainCoin = floor((score / 100) * player.coinScale);
+      coin += gainCoin;
+      runCoin += gainCoin;
+      localStorage.setItem("coin", coin);
+    }
   }
 }
 
@@ -745,6 +763,7 @@ function resetPlayer() {
     unlockLaser: !!base.unlockLaser,
     gamblerPassive: !!base.gamblerPassive,
     phoenixPassive: !!base.phoenixPassive,
+    phoenixRevived: false,
     speed:
       1.2 *
       (1 + permanentUpgrades[4].level * permanentUpgrades[4].value) *
@@ -830,7 +849,7 @@ function resetPlayer() {
   score = 0;
   enemyScale = { hp: cfg.enemyHpScale, EXP: cfg.enemyExpScale };
   LevelUps = [];
-  timers = { bullet: 0, addEnemies: 200, game: 0, poisonGas: 0, laser: 0 };
+  timers = { bullet: 0, addEnemies: 200, game: 0, poisonGas: 0, laser: 0 ,phoenix: 0};
   gameState = "playing";
   timesPerAdd = cfg.timesPerAdd;
   interval = cfg.interval;
@@ -1086,4 +1105,12 @@ function drawEnemies() {
     strokeWeight(1);
     stroke(0);
   }
+}
+
+function drawPhoenixRevive(){
+  background("#ffcf0050");
+  noFill();
+  stroke("#ffcf00");
+  strokeWeight((W / 580) * 40);
+  circle(player.x, player.y,W/45/0.707*timers.phoenix);
 }
