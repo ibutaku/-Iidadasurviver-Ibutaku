@@ -10,6 +10,9 @@ let items = [];
 let jewel = 0;
 let coin = 0;
 let crystal = 0;
+let runCoin = 0;    // ★追加：今回の獲得コイン
+let runJewel = 0;   // ★追加：今回の獲得ジュエル
+let runCrystal = 0; // ★追加：今回の獲得クリスタル
 let score = 0;
 let enemyScale = { hp: 1, EXP: 1 };
 let LevelUps = [];
@@ -143,6 +146,7 @@ function updateGame() {
           }
         } else if (item.type == "ore") {
           jewel += cfg.oreJewel;
+          runJewel += cfg.orejewel
           localStorage.setItem("jewel", jewel);
         }
         item.dead = true;
@@ -208,7 +212,9 @@ function updateGame() {
   }
   if (player.hp <= 0 && gameState !== "gameOver") {
     gameState = "gameOver";
-    coin += floor((score / 100) * player.coinScale);
+    let gainCoin = floor((score / 100) * player.coinScale);
+    coin += gainCoin;
+    runCoin += faincoin;
     localStorage.setItem("coin", coin);
   }
 }
@@ -234,7 +240,9 @@ function setLevelUp() {
     let clearBonusCoin = 5000;
     let clearBonusJewel = 50;
     coin += baseCoin + clearBonusCoin;
+    runCoin += baseCoin + clearBonusCoin;
     jewel += clearBonusJewel;
+    runJewel += clearBonusJewel;
     localStorage.setItem("coin", coin);
     localStorage.setItem("jewel", jewel);
     return;
@@ -242,9 +250,11 @@ function setLevelUp() {
   if (gameMode === "extra") {
     if (player.level >= 10 && player.level % 5 === 0) {
       crystal += 5;
+      runcrystal += 5;
       localStorage.setItem("crystal", crystal);
     } else if (player.level >= 20) {
       crystal += 1;
+      runcrystal += 1;
       localStorage.setItem("crystal", crystal);
     }
   }
