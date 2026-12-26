@@ -871,25 +871,32 @@ const characterTemplates = [
       collectScale: 1.5,       // 収集範囲 +50%
       bulletSpeedScale: 1.4,   // 弾速 +30%
       bulletDamageScale: 2.0,  // 弾ダメージ +30%
-      addBullet: 4,            // 初期弾数 +2
-      addPenetrate: 2,         // 初期貫通 +2
+      addBullet: 5,            // 初期弾数 +2
+      addPenetrate: 3,         // 初期貫通 +2
       addRegen: 3,             // 初期自動回復 +3
       gasScale: 1.5,           // 毒ガス威力 +30%
       laserScale: 1.5,         // レーザー威力 +30%
+      gasRadiusScale: 1.2,     // 毒ガス範囲倍率
+      gasDurationScale: 1.2,   // 毒ガス持続時間倍率
+      gasIntervalScale: 1.2,   // 毒ガス発生速度倍率（大きいほど高頻度）
+      laserWidthScale: 1.2,    // レーザー太さ倍率
+      laserIntervalScale: 1.2, // レーザー発射速度倍率（大きいほど高頻度）
     },
     perTotsu: {
-      powerScale: 0.15,        // 1凸ごとに全火力 +15%
-      atkSpeedScale: 0.1,
-      hpScale: 0.15,
+      bulletDamageScale: 0.2,
+      powerScale: 0.2,        // 1凸ごとに全火力 +15%
+      atkSpeedScale: 0.2,
+      hpScale: 0.2,
       speedScale: 0.05,
-      expScale: 0.1,
-      coinScale: 0.1,
-      oreChanceScale: 0.1,
-      collectScale: 0.1,
-      gasScale: 0.15,
-      laserScale: 0.15,
+      expScale: 0.4,
+      coinScale: 0.25,
+      oreChanceScale: 0.15,
+      collectScale: 0.2,
+      gasScale: 0.2,
+      laserScale: 0.2,
       addRegen: 1,
       addBullet: 1,
+      addPenetrate: 1,
     },
   },
   {
