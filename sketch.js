@@ -305,9 +305,7 @@ function drawGame() {
   // ▼ 2. 枠線ありで視認性を保つグループ（敵・アイテム・プレイヤー）
   strokeWeight(1);
   stroke(0);
-  for (let enemy of enemies) {
-    enemy.display();
-  }
+  drawEnemies();
   for (let item of items) {
     stroke(0);
     switch (item.type) {
@@ -1052,4 +1050,40 @@ function getFilteredCharacters() {
       if (currentFilter === "UNLOCKED") return item.chara.unlocked;
       return item.chara.rarity === currentFilter;
     });
+}
+
+function drawEnemies() {
+  let visibleDamagedEnemies = [];
+  let margin = W / 2 + 50;
+
+  for (let enemy of enemies) {
+    if (
+      enemy.x < player.x - margin ||
+      enemy.x > player.x + margin ||
+      enemy.y < player.y - margin ||
+      enemy.y > player.y + margin
+    ) {
+      continue;
+    }
+    fill(enemy.colour);
+    circle(enemy.x, enemy.y, enemy.size);
+    if (enemy.maxHp > enemy.hp) {
+      visibleDamagedEnemies.push(enemy);
+    }
+  }
+
+  if (visibleDamagedEnemies.length > 0) {
+    strokeWeight(4);
+    stroke("#555555");
+    for (let enemy of visibleDamagedEnemies) {
+      line(enemy.x - 15, enemy.y - 22, enemy.x + 15, enemy.y - 22);
+    }
+    stroke("#00ff00");
+    for (let enemy of visibleDamagedEnemies) {
+      let wid = max(0, (enemy.hp / enemy.maxHp) * 30);
+      line(enemy.x - 15, enemy.y - 22, enemy.x - 15 + wid, enemy.y - 22);
+    }
+    strokeWeight(1);
+    stroke(0);
+  }
 }
