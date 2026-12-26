@@ -11,6 +11,11 @@ function loadAllSaveData() {
   if (savedCrystal !== null) {
     crystal = Number(savedCrystal);
   }
+  let savedPity = localStorage.getItem("specialPityCount");
+  if (savedPity !== null) {
+    specialPityCount = Number(savedPity);
+  }
+
 
   loadUpgradeData("permanentUpgrades", permanentUpgrades);
   loadUpgradeData("jewelUpgrades", jewelUpgrades);
@@ -110,6 +115,7 @@ function exportSaveData() {
     laserUpgrades: laserUpgrades,
     characterData: charSave,
     selectedCharIndex: selectedCharIndex,
+    specialPityCount: specialPityCount,
   };
   saveJSON(saveData, "saveData.json");
 }
@@ -130,7 +136,10 @@ function importSaveData(data) {
     crystal = data.crystal;
     localStorage.setItem("crystal", crystal);
   }
-
+  if (typeof data.specialPityCount === "number") {
+    specialPityCount = max(0, floor(data.specialPityCount));
+    localStorage.setItem("specialPityCount", specialPityCount);
+  } 
   const applyList = (loaded, target) => {
     if (!Array.isArray(loaded)) return;
     for (let i = 0; i < Math.min(loaded.length, target.length); i++) {
