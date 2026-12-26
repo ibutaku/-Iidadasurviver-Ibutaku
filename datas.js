@@ -1045,7 +1045,7 @@ const characterTemplates = [
     totsu: 0,
     maxTotsu: 10,
     color: "#ff6600",
-    desc: "圧倒的な最大HPと超再生力を誇る不滅の霊鳥。",
+    desc: "圧倒的な最大HPと超再生力を誇る不滅の霊鳥。一度倒れても復活する。",
     base: {
       hpScale: 4.0,
       phoenixPassive: true,
