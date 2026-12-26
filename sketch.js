@@ -471,6 +471,7 @@ function drawPlayer() {
 }
 
 function drawDecoration() {
+  strokeWeight(0);
   let left = player.x - W / 2;
   let right = player.x + W / 2;
   let top = player.y - W / 2;
