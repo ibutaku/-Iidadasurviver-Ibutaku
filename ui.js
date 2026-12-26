@@ -189,7 +189,7 @@ function drawHPBar() {
   text("Speed: x" + gameSpeed + " (F)", (W / 4) * 3, 40);
 
   fill("#ffff80");
-  text("DPS(2s): " + formatJPNumber(currentDPS), 8, 67);
+  text("DPS(1s): " + formatJPNumber(currentDPS), 8, 67);
 }
 
 function drawCoinshop() {
@@ -412,6 +412,12 @@ function drawLasershop() {
 }
 
 function drawGachashop() {
+  let currentSsrPercent = min(100, round((0.1 + max(0, specialPityCount - 9) * 0.05) * 100));
+  let specialRateText =
+    currentSsrPercent > 10
+      ? `SR: ${100 - currentSsrPercent}% / SSR: ${currentSsrPercent}% (UP!)`
+      : "SR: 90% / SSR: 10%";
+
   // 右上のクリスタル所持数表示
   drawCrystalIcon((W / 3) * 2 + (W / 80) * 3, (W / 120) * 29, W / 20);
   textSize(18);
@@ -419,7 +425,6 @@ function drawGachashop() {
   noStroke();
   textAlign(LEFT, CENTER);
   text(crystal, (W / 3) * 2 + W / 14, (W / 120) * 29);
-
   // 3種類のガチャカード（単発 1〜3 / 10連 4〜6）
     let gachas = [
     {
@@ -447,7 +452,7 @@ function drawGachashop() {
       title: "スペシャルガチャ",
       singleCost: "1回: 100 Crystal",
       tenCost: "10連: 1,000 Crystal",
-      rates: "SR: 90% / SSR: 10%",
+      rates: specialRateText,
       canSingle: crystal >= 100,
       canTen: crystal >= 1000,
       accent: "#00bfff",
