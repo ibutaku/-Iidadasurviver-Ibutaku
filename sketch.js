@@ -203,11 +203,18 @@ function updateGame() {
   if (player.level >= cfg.berserkLevel && timers.game % berserkInterval == 0) {
     enemyScale.hp *= berserkHpScale;
     timesPerAdd += cfg.berserkAddInc;
-  }
-  if (timers.game % 1800 == 0) {
-    player.hp += player.regen;
-    if (player.hp > player.maxHp) {
-      player.hp = player.maxHp;
+  } 
+  // ▼ 回復処理
+  if (player.phoenixPassive) {
+    if (timers.game % 30 == 0) {
+      player.hp = min(player.maxHp, player.hp + player.regen * 0.25);
+    }
+    if (timers.game % 1800 == 0) {
+      player.hp = min(player.maxHp, player.hp + player.maxHp * 0.1);
+    }
+  } else {
+    if (timers.game % 1800 == 0) {
+      player.hp = min(player.maxHp, player.hp + player.regen);
     }
   }
   if (player.hp <= 0 && gameState !== "gameOver") {
@@ -731,6 +738,7 @@ function resetPlayer() {
     unlockGas: !!base.unlockGas,
     unlockLaser: !!base.unlockLaser,
     gamblerPassive: !!base.gamblerPassive,
+    phoenixPassive: !!base.phoenixPassive,
     speed:
       1.2 *
       (1 + permanentUpgrades[4].level * permanentUpgrades[4].value) *
