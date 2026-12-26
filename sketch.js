@@ -252,6 +252,9 @@ function setLevelUp() {
   player.level++;
   player.EXP -= player.nextExp;
   if (player.EXP < 0) player.EXP = 0;
+  if (player.godPassive) {
+    player.power *= 1.08;
+  }
   if (gameMode === "hard" && player.level === 47) {
     enemyScale.hp *= 6;
     enemyScale.EXP *= 1.5;
@@ -298,12 +301,12 @@ function setLevelUp() {
     }
   }else if(gameMode ==="hell"){
     if (player.level >= 3 && player.level % 3 === 0) {
-      crystal += 12;
-      runCrystal += 12;
+      crystal += 10;
+      runCrystal += 10;
       localStorage.setItem("crystal", crystal);
     } else if (player.level >= 7) {
-      crystal += 6;
-      runCrystal += 6;
+      crystal += 5;
+      runCrystal += 5;
       localStorage.setItem("crystal", crystal);
     }
   }
@@ -793,6 +796,7 @@ function resetPlayer() {
     gamblerPassive: !!base.gamblerPassive,
     phoenixPassive: !!base.phoenixPassive,
     phoenixRevived: false,
+    godPassive: !!base.godPassive,
     speed:
       1.2 *
       (1 + permanentUpgrades[4].level * permanentUpgrades[4].value) *
