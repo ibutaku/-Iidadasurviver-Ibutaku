@@ -252,7 +252,7 @@ const characterTemplates = [
     rarity: "N",
     unlocked: false,
     totsu: 0,
-    maxTotsu: 25,
+    maxTotsu: 30,
     color: "#404040",
     desc: "特別な力は何もない。なぜ戦場に来たのか本人も分かっていない。",
     base: {
@@ -277,7 +277,7 @@ const characterTemplates = [
     rarity: "N",
     unlocked: false,
     totsu: 0,
-    maxTotsu: 7,
+    maxTotsu: 8,
     color: "#00afff",
     desc: "移動速度が高く、収集範囲が広い。HPは低い",
     base: { speedScale: 1.35, collectScale: 1.3,hpScale: 0.8,},
@@ -289,7 +289,7 @@ const characterTemplates = [
     rarity: "N",
     unlocked: false,
     totsu: 0,
-    maxTotsu: 7,
+    maxTotsu: 8,
     color: "#106fbf",
     desc: "攻撃力、体力が高い。自動回復、足は遅い",
     base: {
@@ -563,14 +563,14 @@ const characterTemplates = [
     rarity: "R",
     unlocked: false,
     totsu: 0,
-    maxTotsu: 8,
+    maxTotsu: 10,
     color: "#cfcfcf",
     desc: "獲得経験値特化。それだけ。",
     base: {
-      expScale: 3.5, 
+      expScale: 3.8, 
     },
     perTotsu: {
-      expScale: 0.5,
+      expScale: 0.7,
     },
   },
   {
@@ -579,7 +579,7 @@ const characterTemplates = [
     rarity: "R",
     unlocked: false,
     totsu: 0,
-    maxTotsu: 5,
+    maxTotsu: 6,
     color: "#8f8f8f",
     desc: "攻撃速度特化。次〇大介かな？",
     base: {
@@ -595,7 +595,7 @@ const characterTemplates = [
     rarity: "R",
     unlocked: false,
     totsu: 0,
-    maxTotsu: 5,
+    maxTotsu: 6,
     color: "#af0000",
     desc: "弾ダメージ、攻撃速度、弾速が高い。弾数+1。足は遅い",
     base: {
@@ -777,7 +777,7 @@ const characterTemplates = [
     rarity: "SR",
     unlocked: false,
     totsu: 0,
-    maxTotsu: 5,
+    maxTotsu: 6,
     color: "#ff80ff",
     desc: "動けない。ほかは強い",
     base: {
@@ -832,7 +832,7 @@ const characterTemplates = [
     rarity: "SR",
     unlocked: false,
     totsu: 0,
-    maxTotsu: 5,
+    maxTotsu: 6,
     color: "#e9df20",
     desc: "経験値、コイン、ジュエル獲得量増加。範囲も広い",
     base: {
@@ -959,7 +959,7 @@ const characterTemplates = [
     rarity: "SSR",
     unlocked: false,
     totsu: 0,
-    maxTotsu: 8,
+    maxTotsu: 9,
     color: "#00ff88",
     desc: "一撃が必殺の超火力・超貫通スナイパー。連射は控えめ",
     base: {
@@ -985,7 +985,7 @@ const characterTemplates = [
     rarity: "SSR",
     unlocked: false,
     totsu: 0,
-    maxTotsu: 8,
+    maxTotsu: 9,
     color: "#9000d0",
     desc: "毒ガス初期解放＆極限強化。画面全体を猛毒の海に変える",
     base: {
@@ -1014,7 +1014,7 @@ const characterTemplates = [
     rarity: "SSR",
     unlocked: false,
     totsu: 0,
-    maxTotsu: 8,
+    maxTotsu: 9,
     color: "#40e0ff",
     desc: "神速の機動力と超高速連撃で敵陣を切り裂くスピードアタッカー",
     base: {
