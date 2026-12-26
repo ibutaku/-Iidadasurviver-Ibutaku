@@ -207,11 +207,11 @@ function updateGame() {
   } 
   // ▼ 回復処理
   if (player.phoenixPassive) {
-    if (timers.game % 30 == 0) {
-      player.hp = min(player.maxHp, player.hp + player.regen * 0.25);
+    if (timers.game % 10 == 0) {
+      player.hp = min(player.maxHp, player.hp + player.regen * 0.1);
     }
-    if (timers.game % 1800 == 0) {
-      player.hp = min(player.maxHp, player.hp + player.maxHp * 0.1);
+    if (timers.game % 450 == 0) {
+      player.hp = min(player.maxHp, player.hp + player.maxHp * 0.05);
     }
   } else {
     if (timers.game % 1800 == 0) {
