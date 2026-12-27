@@ -137,7 +137,7 @@ class Enemy {
         }
       }
       if(player.berserkrePassive){
-        player.power *= 1.0008
+        player.power *= 1.0005
       }
 
       expOrbs.push(new ExpOrb(this.x, this.y, this.EXP));
