@@ -337,14 +337,15 @@ class PoisonGas {
       this.life--;
     }
     if (this.timer % this.interval === 0) {
-      let hitDist = this.radius + 15;
+      let maxhitDist=this.radius + 30;
+      for (let enemy of getEnemiesInRadius(this.x, this.y, maxHitDist)) {
+        let hitDist = this.radius + 15;
       let hitDistSq = hitDist * hitDist;
-      for (let enemy of getEnemiesInRadius(this.x, this.y, hitDist)) {
         if (enemy.Isdie) continue;
         let dx = enemy.x - this.x;
         let dy = enemy.y - this.y;
         if (dx * dx + dy * dy <= hitDistSq) {
-          totalDamage+=this.damage;
+          totalDamage += this.damage;
           enemy.hp -= this.damage;
           if (enemy.hp <= 0) {
             enemy.Isdie = true;
@@ -409,8 +410,17 @@ class Laser {
     let lenSq = lx * lx + ly * ly;
     if (lenSq === 0) return;
     let halfWid = this.wid / 2;
+    let margin = W / 2 + 50; // ★ 画面外はるか遠くの敵はスキップ
     for (let enemy of enemies) {
       if (enemy.Isdie) continue;
+      if (
+        enemy.x < player.x - margin ||
+        enemy.x > player.x + margin ||
+        enemy.y < player.y - margin ||
+        enemy.y > player.y + margin
+      ) {
+        continue;
+      }
       let count = this.hitCounts.get(enemy) || 0;
       if (count >= 3) continue;
       let ex = enemy.x - this.sX;
