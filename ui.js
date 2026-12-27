@@ -117,7 +117,7 @@ function drawGameClear() {
 
   fill(255);
   textSize(W * 0.036);
-  text("Mode : " + currentMode.toUpperCase() + " (Lv." + player.level + ")", W / 2, W * 0.37);
+  text("Mode : " + gameMode.toUpperCase() + " (Lv." + player.level + ")", W / 2, W * 0.37);
   text("Score : " + score.toLocaleString(), W / 2, W * 0.43);
 
   fill("#ffaa50");
