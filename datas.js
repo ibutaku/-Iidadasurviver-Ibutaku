@@ -939,7 +939,7 @@ const characterTemplates = [
     totsu: 0,
     maxTotsu: 10,
     color: "#e01010",
-    desc: "攻撃力・移動速度が高い代わりに、耐久力を捨てた。",
+    desc: "攻撃力・移動速度が高い代わりに、耐久力を捨てた。敵を倒すごとに火力アップ",
     base: {
       bersrekerPassive: true, // バーサーカーの固有能力
       powerScale: 3.2,
