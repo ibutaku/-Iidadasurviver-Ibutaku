@@ -73,6 +73,10 @@ const modeConfigs = {
     berserkInterval: 150,
     berserkHpScale: 1.055,
     berserkAddInc: 0.7,
+    milestones: [
+      { level: 38, hpMult: 1, expMult: 2.1 },
+      { level: 45, hpMult: 10, expMult: 3.0 },
+    ],
   },
   hell: {
     label: "MODE: HELL (Press M)",
