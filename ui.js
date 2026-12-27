@@ -28,7 +28,6 @@ function drawHome() {
     (W / 40) * 7 + (W / 15) * 2 - W / 100
   );
   strokeWeight(3);
-  text("ダダサバイバー風", W / 2, W / 10);
   let tabTitles = {
     coin: "コイン強化",
     jewel: "ジュエル強化",
@@ -38,7 +37,6 @@ function drawHome() {
     chara: "キャラ編成",
   };
   text(tabTitles[shopStates[shopState]] || "ショップ", W / 3, (W / 120) * 29);
-
   noStroke();
   text("ダダサバイバー風", W / 2, W / 10);
   noStroke();
