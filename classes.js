@@ -105,10 +105,8 @@ class Enemy {
     if (this.hp <= 0) {
       this.hp = 0;
       this.dead = true;
-
       let scoreMult = 1;
       let oreMult = 1;
-
       // ギャンブラー固有パッシブ判定（復活個体は無限増殖防止のため対象外）
       if (player.gamblerPassive && !this.isRevived) {
         if (random() < 0.75) {
@@ -137,6 +135,9 @@ class Enemy {
             if (enemies.length >= cfg.maxEnemies) break;
           }
         }
+      }
+      if(player.berserkrePassive){
+        player.power *= 1.0008
       }
 
       expOrbs.push(new ExpOrb(this.x, this.y, this.EXP));
