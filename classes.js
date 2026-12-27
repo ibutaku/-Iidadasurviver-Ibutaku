@@ -136,7 +136,7 @@ class Enemy {
           }
         }
       }
-      if(player.berserkrePassive){
+      if(player.berserkerPassive){
         player.power *= 1.0005
       }
 
