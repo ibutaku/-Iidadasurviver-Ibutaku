@@ -102,26 +102,34 @@ function updateGame() {
   for (let enemy of enemies) {
     enemy.update();
   }
-  // 毎フレーム敵の位置をグリッドに登録
+  // sketch.js の updateGame() 内（敵同士の押し出し部分）
   updateGrid();
-  for (let e1 of enemies) {
-    let nearby = getNearbyEnemies(e1.x, e1.y);
-    for (let e2 of nearby) {
-      let minDist = (e1.size + e2.size) *0.45;
-      let minDistSq = minDist * minDist;
-      if (e1 === e2) continue;
-      let dx = e2.x - e1.x;
-      let dy = e2.y - e1.y;
-      let dSq = dx * dx + dy * dy;
-      if (dSq > 0 && dSq < minDistSq) {
-        let d = sqrt(dSq);
-        let overlap = min((minDist - d) * 0.15,2.0);
-        let nx = dx / d;
-        let ny = dy / d;
-        e1.x -= nx * overlap;
-        e1.y -= ny * overlap;
-        e2.x += nx * overlap;
-        e2.y += ny * overlap;
+  if (timers.game % 2 === 0) {
+    for (let e1 of enemies) {
+      let gx = floor(e1.x / CELL_SIZE);
+      let gy = floor(e1.y / CELL_SIZE);
+      for (let ox = -1; ox <= 1; ox++) {
+        for (let oy = -1; oy <= 1; oy++) {
+          let cell = grid.get((gx + ox) + "," + (gy + oy));
+          if (!cell) continue;
+          for (let e2 of cell) {
+            if (e1 === e2) continue;
+            let minDist = (e1.size + e2.size) * 0.45;
+            let dx = e2.x - e1.x;
+            let dy = e2.y - e1.y;
+            let dSq = dx * dx + dy * dy;
+            if (dSq > 0 && dSq < minDist * minDist) {
+              let d = sqrt(dSq);
+              let overlap = min((minDist - d) * 0.12, 1.5);
+              let nx = dx / d;
+              let ny = dy / d;
+              e1.x -= nx * overlap;
+              e1.y -= ny * overlap;
+              e2.x += nx * overlap;
+              e2.y += ny * overlap;
+            }
+          }
+        }
       }
     }
   }
