@@ -24,9 +24,9 @@ let permanentUpgrades = [
     limit: 9999,
   },
   {
-    name: "攻撃速度+4%",
+    name: "攻撃速度+5%",
     level: 0,
-    value: 0.04,
+    value: 0.05,
     price: 1000,
     baseprice: 1000,
     limit: 9999,
