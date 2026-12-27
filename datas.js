@@ -941,7 +941,8 @@ const characterTemplates = [
     color: "#e01010",
     desc: "攻撃力・移動速度が高い代わりに、耐久力を捨てた。",
     base: {
-      powerScale: 3.0,
+      bersrekerPassive: true, // バーサーカーの固有能力
+      powerScale: 3.2,
       atkSpeedScale: 2.1,
       hpScale: 0.01,
       speedScale: 1.5,
@@ -1114,7 +1115,7 @@ const characterTemplates = [
     totsu: 0,
     maxTotsu: 9,
     color: "#ff6600",
-    desc: "国内の富のほとんどを占める財閥。会社なので移動は遅い。",
+    desc: "世界の富のほとんどを占める財閥。会社なので移動は遅い。",
     base: {
       hpScale: 2.0,
       addRegen: 15,
@@ -1185,6 +1186,7 @@ let selectedCharIndex = 0;
       laserWidthScale: 1.0,    // レーザー太さ倍率
       laserIntervalScale: 1.0, // レーザー発射速度倍率（大きいほど高頻度）
       phoenixPassive: true,    // 不死鳥の固有能力
+      bersrekerPassive: true,  // バーサーカーの固有能力
     },
     // ▼ 1凸ごとの増加量（未記入ならすべて 0）
     perTotsu: {
