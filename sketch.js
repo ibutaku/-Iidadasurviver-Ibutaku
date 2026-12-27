@@ -795,6 +795,7 @@ function resetPlayer() {
     unlockLaser: !!base.unlockLaser,
     gamblerPassive: !!base.gamblerPassive,
     phoenixPassive: !!base.phoenixPassive,
+    berserkerPassive: !!base.berserkerPassive,
     phoenixRevived: false,
     godPassive: !!base.godPassive,
     speed:
