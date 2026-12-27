@@ -104,11 +104,11 @@ function updateGame() {
   }
   // 毎フレーム敵の位置をグリッドに登録
   updateGrid();
-  let minDist = 30;
-  let minDistSq = minDist * minDist;
   for (let e1 of enemies) {
     let nearby = getNearbyEnemies(e1.x, e1.y);
     for (let e2 of nearby) {
+      let minDist = (e1.size + e2.size) / 2;
+      let minDistSq = minDist * minDist;
       if (e1 === e2) continue;
       let dx = e2.x - e1.x;
       let dy = e2.y - e1.y;
