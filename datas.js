@@ -941,7 +941,7 @@ const characterTemplates = [
     color: "#e01010",
     desc: "攻撃力・移動速度が高い代わりに、耐久力を捨てた。敵を倒すごとに火力アップ",
     base: {
-      bersrekerPassive: true, // バーサーカーの固有能力
+      berserkerPassive: true, // バーサーカーの固有能力
       powerScale: 3.2,
       atkSpeedScale: 2.1,
       hpScale: 0.01,
