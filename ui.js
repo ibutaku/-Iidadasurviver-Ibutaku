@@ -37,7 +37,6 @@ function drawHome() {
     chara: "キャラ編成",
   };
   text(tabTitles[shopStates[shopState]] || "ショップ", W / 3, (W / 120) * 29);
-  noStroke();
   text("ダダサバイバー風", W / 2, W / 10);
   noStroke();
   textAlign(CENTER, CENTER);
