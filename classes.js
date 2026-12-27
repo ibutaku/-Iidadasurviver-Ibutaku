@@ -337,10 +337,10 @@ class PoisonGas {
       this.life--;
     }
     if (this.timer % this.interval === 0) {
-      let maxhitDist=this.radius + 30;
+      let maxHitDist=this.radius + 30;
       for (let enemy of getEnemiesInRadius(this.x, this.y, maxHitDist)) {
-        let hitDist = this.radius + 15;
-      let hitDistSq = hitDist * hitDist;
+        let hitDist = this.radius + enemy.size/2;
+        let hitDistSq = hitDist * hitDist;
         if (enemy.Isdie) continue;
         let dx = enemy.x - this.x;
         let dy = enemy.y - this.y;
