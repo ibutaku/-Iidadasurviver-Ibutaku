@@ -107,7 +107,7 @@ function updateGame() {
   for (let e1 of enemies) {
     let nearby = getNearbyEnemies(e1.x, e1.y);
     for (let e2 of nearby) {
-      let minDist = (e1.size + e2.size) / 2;
+      let minDist = (e1.size + e2.size) *0.45;
       let minDistSq = minDist * minDist;
       if (e1 === e2) continue;
       let dx = e2.x - e1.x;
@@ -115,7 +115,7 @@ function updateGame() {
       let dSq = dx * dx + dy * dy;
       if (dSq > 0 && dSq < minDistSq) {
         let d = sqrt(dSq);
-        let overlap = (minDist - d) * 0.25;
+        let overlap = min((minDist - d) * 0.15,2.0);
         let nx = dx / d;
         let ny = dy / d;
         e1.x -= nx * overlap;
