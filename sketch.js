@@ -263,15 +263,6 @@ function setLevelUp() {
   if (player.godPassive) {
     player.power *= 1.08;
   }
-  if (gameMode === "hard" && player.level === 47) {
-    enemyScale.hp *= 6;
-    enemyScale.EXP *= 1.5;
-    for (let enemy of enemies) {
-      enemy.hp *= 6;
-      enemy.maxHp *= 6;
-      enemy.EXP *= 1.5;
-    }
-  }
     if (cfg.milestones) {
     let m = cfg.milestones.find((item) => item.level === player.level);
     if (m) {
@@ -289,6 +280,18 @@ function setLevelUp() {
     let baseCoin = floor((score / 100) * player.coinScale);
     let clearBonusCoin = 5000;
     let clearBonusJewel = 50;
+    coin += baseCoin + clearBonusCoin;
+    runCoin += baseCoin + clearBonusCoin;
+    jewel += clearBonusJewel;
+    runJewel += clearBonusJewel;
+    localStorage.setItem("coin", coin);
+    localStorage.setItem("jewel", jewel);
+    return;
+  }else if(gameMode === "normal" && player.level >= 45){
+    gameState = "gameClear";
+    let baseCoin = floor((score / 100) * player.coinScale);
+    let clearBonusCoin = 50000;
+    let clearBonusJewel = 1000;
     coin += baseCoin + clearBonusCoin;
     runCoin += baseCoin + clearBonusCoin;
     jewel += clearBonusJewel;
