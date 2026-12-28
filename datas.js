@@ -101,7 +101,7 @@ const modeConfigs = {
     enemyHpScale: 2500,
     enemyExpScale: 1.3,
     enemySpeedScale: 1.9,
-    scoreScale: 40.0,
+    scoreScale: 75.0,
     timeBonusScore: 10000,
     oreJewel: 9,
     oreChanceScale: 12,
