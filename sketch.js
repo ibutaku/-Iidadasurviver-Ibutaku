@@ -287,7 +287,7 @@ function setLevelUp() {
     localStorage.setItem("coin", coin);
     localStorage.setItem("jewel", jewel);
     return;
-  }else if(gameMode === "normal" && player.level >= 65){
+  }else if(gameMode === "hard" && player.level >= 65){
     gameState = "gameClear";
     let baseCoin = floor((score / 100) * player.coinScale);
     let clearBonusCoin = 50000;
