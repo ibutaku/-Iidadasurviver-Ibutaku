@@ -45,7 +45,7 @@ let permanentUpgrades = [
     value: 0.05,
     price: 1000,
     baseprice: 1000,
-    limit: 9999,
+    limit: 500,
   },
   {
     name: "収集範囲+10%",
