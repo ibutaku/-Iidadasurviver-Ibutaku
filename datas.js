@@ -74,8 +74,11 @@ const modeConfigs = {
     berserkHpScale: 1.055,
     berserkAddInc: 0.7,
     milestones: [
-      { level: 38, hpMult: 1, expMult: 2.1 },
-      { level: 45, hpMult: 10, expMult: 3.0 },
+      { level: 38, hpMult: 1, expMult: 2.8 },
+      { level: 45, hpMult: 10, expMult: 5.7 },
+      { level: 52, hpMult: 12, expMult: 10.0 },
+      { level: 53, hpMult: 20, expMult: 15.0 },
+      { level: 100, hpMult: 1000, expMult: 30.0 },
     ],
   },
   hell: {
