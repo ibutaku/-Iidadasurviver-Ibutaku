@@ -23,7 +23,8 @@ const modeConfigs = {
     berserkInterval: 480,
     berserkHpScale: 1.05,
     berserkAddInc: 0.35,
-  }, hard: {
+  }, 
+  hard: {
     label: "MODE: HARD (Press M)",
     labelColor: "#ff1010",
     bgColor: "#6fff6f",
