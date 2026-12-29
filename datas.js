@@ -1067,7 +1067,7 @@ const characterTemplates = [
       addRegen: 2,
     },
   },
-    {
+        {
     id: "lightningBlade",
     name: "光速の剣聖",
     rarity: "SSR",
@@ -1075,8 +1075,9 @@ const characterTemplates = [
     totsu: 0,
     maxTotsu: 9,
     color: "#40e0ff",
-    desc: "神速の機動力と超高速連撃で敵陣を切り裂くスピードアタッカー",
+    desc: "神速の連撃と、超高火力の回転斬撃を放つ剣聖",
     base: {
+      slashPassive: true,
       speedScale: 2.3,
       powerScale: 2.4,
       atkSpeedScale: 4.5,
