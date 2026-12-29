@@ -16,7 +16,7 @@ let runCrystal = 0; // ★追加：今回の獲得クリスタル
 let score = 0;
 let enemyScale = { hp: 1, EXP: 1 };
 let LevelUps = [];
-let timers = { bullet: 0, addEnemies: 200, game: 0, poisonGas: 0, laser: 0 ,phoenix: 0};
+let timers = { bullet: 0, addEnemies: 200, game: 0, poisonGas: 0, laser: 0 ,phoenix: 0 ,slash: 0};
 let gameState = "home";
 let shopState = 0;
 let shopStates = ["coin", "jewel", "gas", "laser", "gacha", "chara"];
@@ -31,6 +31,7 @@ let bullets = [];
 let expOrbs = [];
 let poisonGases = [];
 let lasers = [];
+let slashes = [];
 let decorations = [];
 let generated = new Set();
 let totalDamage = 0;
@@ -93,16 +94,17 @@ function updateGame() {
   timers.game++;
   timers.poisonGas++;
   timers.laser++;
+  timers.slash++; // ★追加
   addEnemy();
   addBullet();
   addGas();
   addLaser();
+  addSlash(); // ★追加
   generateDecorations();
   updatePlayer();
   for (let enemy of enemies) {
     enemy.update();
   }
-  // sketch.js の updateGame() 内（敵同士の押し出し部分）
   updateGrid();
   if (timers.game % 2 === 0) {
     for (let e1 of enemies) {
@@ -141,6 +143,9 @@ function updateGame() {
   }
   for (let laser of lasers) {
     laser.update();
+  }
+  for (let slash of slashes) { // ★追加
+    slash.update();
   }
   for (let expOrb of expOrbs) {
     expOrb.update();
@@ -181,6 +186,7 @@ function updateGame() {
   }
   enemies = enemies.filter((enemy) => !enemy.dead);
   bullets = bullets.filter((bullet) => !bullet.dead);
+  slashes = slashes.filter((slash) => !slash.dead);
   expOrbs = expOrbs.filter((expOrb) => !expOrb.dead);
   items = items.filter((item) => !item.dead);
   poisonGases = poisonGases.filter((poisonGas) => !poisonGas.dead);
@@ -383,6 +389,9 @@ function drawGame() {
   }
   for (let laser of lasers) {
     laser.display();
+  }
+  for (let slash of slashes) { // ★追加
+    slash.display();
   }
   drawPlayer();
   if(gameState==="phoenix"){
@@ -621,6 +630,19 @@ function addLaser() {
   }
 }
 
+function addSlash() {
+  if (!player.slashPassive) return;
+  if (timers.slash >= 150) {
+    timers.slash = 0;
+    let damage =
+      player.power *
+      player.bulletDamageScale *
+      player.gasScale *
+      player.laserScale;
+    slashes.push(new Slash(damage, 150));
+  }
+}
+
 function getAvailableUpgrades() {
   return upgrades.filter(
     (upgrade) => !upgrade.available || upgrade.available()
@@ -809,6 +831,7 @@ function resetPlayer() {
     berserkerPassive: !!base.berserkerPassive,
     phoenixRevived: false,
     godPassive: !!base.godPassive,
+    slashPassive: !!base.slashPassive, // ★追加
     speed:
       1.2 *
       (1 + permanentUpgrades[4].level * permanentUpgrades[4].value) *
@@ -894,7 +917,7 @@ function resetPlayer() {
   score = 0;
   enemyScale = { hp: cfg.enemyHpScale, EXP: cfg.enemyExpScale };
   LevelUps = [];
-  timers = { bullet: 0, addEnemies: 200, game: 0, poisonGas: 0, laser: 0 ,phoenix: 0};
+  timers = { bullet: 0, addEnemies: 200, game: 0, poisonGas: 0, laser: 0 ,phoenix: 0,slash: 0,};
   gameState = "playing";
   timesPerAdd = cfg.timesPerAdd;
   interval = cfg.interval;
@@ -904,6 +927,7 @@ function resetPlayer() {
   expOrbs = [];
   poisonGases = [];
   lasers = [];
+  slashes = [];
   totalDamage = 0;
   currentDPS = 0;
   lastDamage1s = 0; 
