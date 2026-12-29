@@ -445,3 +445,67 @@ class Laser {
     }
   }
 }
+
+class Slash {
+  constructor(damage, radius = 150) {
+    this.damage = damage;
+    this.radius = radius;
+    this.duration = 12; // 12F（0.2秒）でちょうど1周
+    this.timer = 0;
+    this.angle = random(TWO_PI);
+    this.dead = false;
+  }
+
+  update() {
+    this.timer++;
+    this.angle += TWO_PI / this.duration; // 1Fあたり30度回転
+
+    // 1周完了した瞬間に半径150以内の敵へ一括ダメージ
+    if (this.timer >= this.duration) {
+      for (let enemy of getEnemiesInRadius(player.x, player.y, this.radius + 30)) {
+        if (enemy.Isdie) continue;
+        let dx = enemy.x - player.x;
+        let dy = enemy.y - player.y;
+        let hitDist = this.radius + enemy.size / 2;
+        if (dx * dx + dy * dy <= hitDist * hitDist) {
+          enemy.hp -= this.damage;
+          totalDamage += this.damage;
+          if (enemy.hp <= 0) {
+            enemy.Isdie = true;
+          }
+        }
+      }
+      this.dead = true;
+    }
+  }
+
+  display() {
+    push();
+    translate(player.x, player.y);
+    rotate(this.angle);
+
+    fill("#40e0ff");
+    stroke("#ffffff");
+    strokeWeight(2.5);
+
+    let maxAngle = PI / 2.2;
+    let maxThick = 34;
+    let tipExtend = 55;
+    let baseRadius = this.radius - tipExtend;
+    let sideWidth = 80;
+
+    beginShape();
+    for (let a = -maxAngle; a <= maxAngle; a += 0.04) {
+      let taper = cos((a / maxAngle) * HALF_PI);
+      let rx = baseRadius + tipExtend * pow(taper, 1.3);
+      vertex(cos(a) * rx, sin(a) * sideWidth);
+    }
+    for (let a = maxAngle; a >= -maxAngle; a -= 0.04) {
+      let taper = cos((a / maxAngle) * HALF_PI);
+      let rx = baseRadius + tipExtend * pow(taper, 1.3) - maxThick * taper;
+      vertex(cos(a) * rx, sin(a) * sideWidth);
+    }
+    endShape(CLOSE);
+    pop();
+  }
+}
