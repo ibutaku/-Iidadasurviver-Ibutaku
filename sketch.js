@@ -639,7 +639,7 @@ function addSlash() {
       player.bulletDamageScale *
       player.gasScale *
       player.laserScale;
-    slashes.push(new Slash(damage, 150));
+    slashes.push(new Slash(damage, 180));
   }
 }
 
