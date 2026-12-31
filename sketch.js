@@ -1118,7 +1118,7 @@ function rollGachaMax(type) {
         : r < 0.1 ? "SSR" : "SR";
 
     if (type === "normal") {
-      totalGainJewel += targetRarity === "R" ? 500 : 150;
+      totalGainJewel += targetRarity === "R" ? 400 : 100;
     } else if (type === "rare") {
       totalGainCrystal += targetRarity === "SR" ? 5 : 1;
     } else if (type === "special") {
