@@ -269,6 +269,7 @@ function setLevelUp() {
   if (player.godPassive) {
     player.power *= 1.08;
   }
+  score += floor(player.level * 40 * pow(cfg.scoreScale, 1.5));
     if (cfg.milestones) {
     let m = cfg.milestones.find((item) => item.level === player.level);
     if (m) {
