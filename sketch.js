@@ -1010,7 +1010,7 @@ function rollGacha(type, count = 1) {
   for (let i = 0; i < count; i++) {
     let r = random();
     // ★ スペシャルガチャのSSR確率計算（10回連続外れ以降、1回ごとに+5%）
-    let ssrRate = 0.1 + max(0, specialPityCount - 9) * 0.05;
+    let ssrRate = 0.1 + max(0, specialPityCount - 9) * 0.1;
     let targetRarity =
       type === "normal"
         ? r < 0.1 ? "R" : "N"
@@ -1045,7 +1045,7 @@ function rollGacha(type, count = 1) {
     } else {
       statusText = "完凸済み変換";
       if (type === "normal") {
-        let gain = picked.rarity === "R" ? 500 : 150;
+        let gain = picked.rarity === "R" ? 400 : 100;
         jewel += gain;
         bonusText = `Jewel +${gain}`;
       } else if (type === "rare") {
